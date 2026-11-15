@@ -171,7 +171,7 @@ export function createRenderer(canvas,art,reducedMotion=false){
       ctx.fillStyle='#142934';ctx.fillRect(x-74,y+23,148,3);
       ctx.fillStyle=accent;ctx.fillRect(x-76,y,152,2);ctx.fillRect(x-66,y+9,6,6);ctx.fillRect(x+60,y+9,6,6);
       ctx.fillStyle='#f6ebcb';ctx.font='bold 13px system-ui';ctx.textAlign='center';
-      ctx.fillText(theme==='tip'?'TIP Â· ì°½ìž‘ ëª¨í˜•':theme==='hall'?'ì¤‘ì•™ê´€ Â· ì°½ìž‘ ëª¨í˜•':'Eë™ Â· ì°½ìž‘ ëª¨í˜•',x,y+18);
+      ctx.fillText(theme==='tip'?'TIP · 창작 모형':theme==='hall'?'중앙관 · 창작 모형':'E동 · 창작 모형',x,y+18);
     }
     for(const t of s.targets.filter(t=>!t.collected)){
       // Fictional bonus sprites, not depictions of identifiable university staff.
@@ -248,7 +248,7 @@ export function createRenderer(canvas,art,reducedMotion=false){
       ctx.globalAlpha=s.lastImpact?Math.max(0,1-Math.max(0,contactAge-.40)*3):1;
       ctx.drawImage(art.images[frame.file],sx,sy,sw,sh,-body.x*scale,-body.y*scale,sw*scale,sh*scale);
       ctx.restore();
-      if(p.y<0){ctx.font='bold 20px system-ui';ctx.textAlign='center';ctx.fillStyle='#153745';ctx.fillText('â†‘ í‹°ë…¸',p.x,85);}
+      if(p.y<0){ctx.font='bold 20px system-ui';ctx.textAlign='center';ctx.fillStyle='#153745';ctx.fillText('↑ 티노',p.x,85);}
 
     }
     for(const e of s.events){

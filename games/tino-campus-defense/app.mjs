@@ -23,7 +23,7 @@ const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 function updateMapNav(){
  const limit=mapLimit(),canPan=limit>2, renderedWidth=Math.max(1,stage.clientWidth);
  const progress=canPan?map.scrollLeft/limit:.5, near=ZONES[progress<.25?0:progress>.75?2:1];
- const display=canPan?near.name:'ì „ì²´ ë§µ';
+ const display=canPan?near.name:'전체 맵';
  if(display!==currentRegion){currentRegion=display;$('#map-region').textContent=display;}
  for(const b of sectors)b.setAttribute('aria-pressed',String(canPan&&b.dataset.mapZone===near.id));
  document.querySelectorAll('.field-dossier li').forEach((li,i)=>li.dataset.active=String(canPan&&ZONES[i].id===near.id));
@@ -39,7 +39,7 @@ overview.addEventListener('click',()=>{
  const next=map.dataset.overview!=='true';
  if(next)mapFocus=(map.scrollLeft+map.clientWidth/2)/stage.clientWidth*WIDTH;
  map.dataset.overview=String(next);overview.setAttribute('aria-pressed',String(next));
- overview.textContent=next?'í™•ëŒ€ ë³´ê¸°':'ë§µ ì „ì²´ ë³´ê¸°';
+ overview.textContent=next?'확대 보기':'맵 전체 보기';
  if(!next)panTo(mapFocus);
  updateMapNav();
 });
@@ -68,7 +68,7 @@ function panWhileDragging(dt){
  if(towerDrag)positionTower(e);
  else if(heldClient) {const p=coords(e);drag(state,p.x,p.y);}
 }
-const placementHelp='íƒ€ì›Œë¥¼ ëˆ„ë¥¸ ì±„ í†µë¡œë‚˜ í”Œëž«í¼ì˜ ë¹ˆ ì§€ì ìœ¼ë¡œ ëŒì–´ë‹¤ ë†“ìœ¼ì„¸ìš”.';
+const placementHelp='타워를 누른 채 통로나 플랫폼의 빈 지점으로 끌어다 놓으세요.';
 const ghost=document.createElement('div');ghost.className='tower-ghost';ghost.hidden=true;ghost.setAttribute('aria-hidden','true');document.body.appendChild(ghost);
 function clearTower(){if(!towerDrag)return;const {button,id}=towerDrag;towerDrag=null;ghost.hidden=true;delete game.dataset.draggingTower;
  if(button.hasPointerCapture(id))button.releasePointerCapture(id);}
@@ -100,12 +100,12 @@ function positionTower(e){
 const nodes=new Map();const fmt=t=>`${Math.floor(t/60).toString().padStart(2,'0')}:${Math.floor(t%60).toString().padStart(2,'0')}`;
 function coords(e){const r=stage.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*WIDTH,y:(e.clientY-r.top)/r.height*HEIGHT};}
 function updateTargets(){for(const [id,node]of nodes)if(!state.units.some(u=>u.id===id)){node.remove();nodes.delete(id);}
- for(const u of state.units){let node=nodes.get(u.id);if(!node){node=document.createElement('button');node.className='tino-grab-target';node.type='button';node.dataset.tinoId=u.id;node.setAttribute('aria-label',`í‹°ë…¸ ${u.id} ìž¡ê¸°`);node.addEventListener('pointerdown',e=>{if(e.button!==0||state.phase!=='playing'||pointer!==null||towerDrag)return;const p=coords(e);if(grab(state,p.x,p.y,u.id)===null)return;e.preventDefault();selected=u.id;pointer=e.pointerId;heldClient={clientX:e.clientX,clientY:e.clientY};samples=[{x:e.clientX,y:e.clientY,t:e.timeStamp}];node.setPointerCapture(e.pointerId);node.focus({preventScroll:true});updateUI();});
+ for(const u of state.units){let node=nodes.get(u.id);if(!node){node=document.createElement('button');node.className='tino-grab-target';node.type='button';node.dataset.tinoId=u.id;node.setAttribute('aria-label',`티노 ${u.id} 잡기`);node.addEventListener('pointerdown',e=>{if(e.button!==0||state.phase!=='playing'||pointer!==null||towerDrag)return;const p=coords(e);if(grab(state,p.x,p.y,u.id)===null)return;e.preventDefault();selected=u.id;pointer=e.pointerId;heldClient={clientX:e.clientX,clientY:e.clientY};samples=[{x:e.clientX,y:e.clientY,t:e.timeStamp}];node.setPointerCapture(e.pointerId);node.focus({preventScroll:true});updateUI();});
  node.addEventListener('pointermove',e=>{if(e.pointerId!==pointer)return;e.preventDefault();const p=coords(e);heldClient={clientX:e.clientX,clientY:e.clientY};drag(state,p.x,p.y);samples.push({x:e.clientX,y:e.clientY,t:e.timeStamp});samples=samples.filter(v=>e.timeStamp-v.t<120);});
  const finish=(e,cancel)=>{if(e.pointerId!==pointer)return;const first=samples[0]||{x:e.clientX,y:e.clientY,t:e.timeStamp},dt=Math.max(.03,(e.timeStamp-first.t)/1000),r=stage.getBoundingClientRect();release(state,cancel?0:(e.clientX-first.x)/dt*WIDTH/r.width,cancel?0:(e.clientY-first.y)/dt*HEIGHT/r.height);pointer=null;heldClient=null;samples=[];if(node.hasPointerCapture(e.pointerId))node.releasePointerCapture(e.pointerId);updateUI();};
  node.addEventListener('pointerup',e=>finish(e,false));node.addEventListener('pointercancel',e=>finish(e,true));node.addEventListener('lostpointercapture',e=>{if(pointer===e.pointerId){release(state,0,0);pointer=null;heldClient=null;}});
  node.addEventListener('focus',()=>{selected=u.id;});node.addEventListener('keydown',e=>{if(state.phase!=='playing')return;if(e.key===' '){e.preventDefault();if(e.repeat)return;if(state.held===u.id)release(state,680,-460);else grab(state,u.x,u.y,u.id);updateUI();}else if(e.key.startsWith('Arrow')&&state.held===u.id){e.preventDefault();drag(state,u.x+(e.key==='ArrowRight'?30:e.key==='ArrowLeft'?-30:0),u.y+(e.key==='ArrowDown'?30:e.key==='ArrowUp'?-30:0));}});targets.appendChild(node);nodes.set(u.id,node);}
- node.dataset.grounded=String(u.grounded);node.style.left=`${u.x/WIDTH*100}%`;node.style.top=`${u.y/HEIGHT*100}%`;node.disabled=state.phase!=='playing';node.setAttribute('aria-pressed',String(u.held));node.setAttribute('aria-label',`${VARIANTS[u.kind].name} ${u.id} ${u.held?'ìž¡íž˜':u.thrown?'ë‚ ì•„ê°€ëŠ” ì¤‘':u.slowed?'ëŠë ¤ì§':'ìž¡ê¸°'}`);
+ node.dataset.grounded=String(u.grounded);node.style.left=`${u.x/WIDTH*100}%`;node.style.top=`${u.y/HEIGHT*100}%`;node.disabled=state.phase!=='playing';node.setAttribute('aria-pressed',String(u.held));node.setAttribute('aria-label',`${VARIANTS[u.kind].name} ${u.id} ${u.held?'잡힘':u.thrown?'날아가는 중':u.slowed?'느려짐':'잡기'}`);
  }}
 function placeFacility(kind,point){
  if(state.phase!=='playing'||pointer!==null||towerDrag||!point||!Object.hasOwn(FACILITIES,kind))return false;
@@ -113,25 +113,25 @@ function placeFacility(kind,point){
  const site=dropSite(point.x,point.y);
  const used=occupiedSite(state,site);
  const ok=site&&command(state,'buildAt',{kind,...point});
- $('#placement-note').textContent=ok?`${name} ì„¤ì¹˜ ì™„ë£Œ.`:!site?placementHelp:used?'ì´ë¯¸ ì‹œì„¤ì´ ìžˆëŠ” ê³³ì´ì—ìš”. ì¡°ê¸ˆ ì˜†ì— ë†“ì•„ë³´ì„¸ìš”.':`ì—ë„ˆì§€ê°€ ë¶€ì¡±í•´ìš”. ${name}ì—ëŠ” ${cost}ê°€ í•„ìš”í•©ë‹ˆë‹¤.`;
+ $('#placement-note').textContent=ok?`${name} 설치 완료.`:!site?placementHelp:used?'이미 시설이 있는 곳이에요. 조금 옆에 놓아보세요.':`에너지가 부족해요. ${name}에는 ${cost}가 필요합니다.`;
  updateUI();return Boolean(ok);
 }
-function updateUI(){const playing=state.phase==='playing',wave=waveInfo(state.time);for(const b of document.querySelectorAll('[data-tower]'))if(!towerDrag)b.disabled=!playing||state.energy<FACILITIES[b.dataset.tower].cost;$('#clock').textContent=fmt(state.time);$('#energy').textContent=Math.floor(state.energy);$('#ally-hp').value=state.hp;$('#ally-value').textContent=`${state.hp} / 10`;$('#saved').textContent=`ë³´ë‚¸ í‹°ë…¸ ${state.saved}`;$('#rescued').textContent=state.saved;$('#wave').textContent=`${wave.index} / 5`;$('#wave-name').textContent=wave.name;
- $('#wave-countdown').firstChild.textContent=fmt(Math.max(0,Math.ceil(wave.end-state.time)))+' ë‚¨ìŒ Â· ê²½ê³¼ ';
+function updateUI(){const playing=state.phase==='playing',wave=waveInfo(state.time);for(const b of document.querySelectorAll('[data-tower]'))if(!towerDrag)b.disabled=!playing||state.energy<FACILITIES[b.dataset.tower].cost;$('#clock').textContent=fmt(state.time);$('#energy').textContent=Math.floor(state.energy);$('#ally-hp').value=state.hp;$('#ally-value').textContent=`${state.hp} / 10`;$('#saved').textContent=`보낸 티노 ${state.saved}`;$('#rescued').textContent=state.saved;$('#wave').textContent=`${wave.index} / 5`;$('#wave-name').textContent=wave.name;
+ $('#wave-countdown').firstChild.textContent=fmt(Math.max(0,Math.ceil(wave.end-state.time)))+' 남음 · 경과 ';
  $('#wave-progress').max=wave.end-wave.start;$('#wave-progress').value=Math.max(0,Math.min(wave.end,state.time)-wave.start);
- const brief=state.time>=DURATION?'ì›¨ì´ë¸Œ ì¢…ë£Œ. ë‚¨ì€ í‹°ë…¸ë¥¼ ëª¨ë‘ íšŒìˆ˜í•˜ë©´ ì„±ê³µì´ì—ìš”.':wave.brief;
+ const brief=state.time>=DURATION?'웨이브 종료. 남은 티노를 모두 회수하면 성공이에요.':wave.brief;
  if(lastWaveTip!==brief){lastWaveTip=brief;$('#wave-tip').textContent=brief;}
  const nextKey=String(wave.nextAt)+'|'+wave.nextZones.join(',');
  if(nextKey!==arrivalKey){
   arrivalKey=nextKey; const nextNames=wave.nextZones.map(id=>zones[id]?.name).filter(Boolean);
-  $('#next-route').textContent=wave.nextAt===null?'ì¶”ê°€ ì§„ìž… ì—†ìŒ':`ë‹¤ìŒ Â· ${nextNames.join(' + ')||wave.nextRoutes.map(id=>ROUTES[id]).join(' + ')}`;
+  $('#next-route').textContent=wave.nextAt===null?'추가 진입 없음':`다음 · ${nextNames.join(' + ')||wave.nextRoutes.map(id=>ROUTES[id]).join(' + ')}`;
   zonePulse.forEach((node,i)=>node.setAttribute('fill',wave.nextZones.includes(ZONES[i].id)?'#7eeab3':'transparent'));
  }
- $('#phase-label').textContent=state.phase==='ready'?'ì¤€ë¹„':state.time<DURATION?'êµìˆ˜ë‹˜ ì§€í‚¤ê¸°':'ë‚¨ì€ í‹°ë…¸ ë³´ë‚´ê¸°';$('#pause').disabled=!['playing','paused'].includes(state.phase);$('#pause').textContent=state.phase==='paused'?'ê³„ì†í•˜ê¸° Â· P':'ì¼ì‹œì •ì§€ Â· P';$('#select-tino').disabled=!playing||!state.units.length;$('#throw-tino').disabled=!playing||!state.units.some(u=>u.id===selected);$('#selection-note').textContent=selected&&state.units.some(u=>u.id===selected)?`í‹°ë…¸ ${selected} ì„ íƒ Â· ìž¡ì•„ì„œ ì›€ì§ì´ê±°ë‚˜ â€˜ë³´ë‚´ê¸°â€™ë¥¼ ëˆ„ë¥´ì„¸ìš”.`:'í‹°ë…¸ ëª¸ì„ ìž¡ê±°ë‚˜, ë‹¤ìŒ í‹°ë…¸ ì„ íƒìœ¼ë¡œ ì‹œìž‘í•˜ì„¸ìš”.';
- $('#battle-summary').textContent=`êµìˆ˜ë‹˜ ${state.hp}/10 Â· ë°©ë¬¸ ì¤‘ ${state.units.length}ëª… Â· íšŒìˆ˜ ${state.saved}ëª… Â· ${state.time<DURATION?'ë‚¨ì€ ì‹œê°„ '+fmt(DURATION-state.time):'ë‚¨ì€ í‹°ë…¸ë¥¼ ëª¨ë‘ ë³´ë‚´ì„¸ìš”.'}`;updateTargets();}
+ $('#phase-label').textContent=state.phase==='ready'?'준비':state.time<DURATION?'교수님 지키기':'남은 티노 보내기';$('#pause').disabled=!['playing','paused'].includes(state.phase);$('#pause').textContent=state.phase==='paused'?'계속하기 · P':'일시정지 · P';$('#select-tino').disabled=!playing||!state.units.length;$('#throw-tino').disabled=!playing||!state.units.some(u=>u.id===selected);$('#selection-note').textContent=selected&&state.units.some(u=>u.id===selected)?`티노 ${selected} 선택 · 잡아서 움직이거나 ‘보내기’를 누르세요.`:'티노 몸을 잡거나, 다음 티노 선택으로 시작하세요.';
+ $('#battle-summary').textContent=`교수님 ${state.hp}/10 · 방문 중 ${state.units.length}명 · 회수 ${state.saved}명 · ${state.time<DURATION?'남은 시간 '+fmt(DURATION-state.time):'남은 티노를 모두 보내세요.'}`;updateTargets();}
 function cover(title,copy,kicker,button){$('#cover').hidden=false;$('#cover-title').textContent=title;$('#cover-description').textContent=copy;$('#cover-kicker').textContent=kicker;$('#start').textContent=button;}
-function pause(){if(!command(state,'pause'))return;clearTower();pointer=null;heldClient=null;samples=[];cancelAnimationFrame(raf);cover('ìž ê¹ ì‰¬ì–´ê°€ìš”.','ì‹œê°„ê³¼ ì‹œì„¤, í‹°ë…¸ì˜ ì›€ì§ìž„ì´ ëª¨ë‘ ë©ˆì·„ì–´ìš”.','PAUSED','ê³„ì†í•˜ê¸°');updateUI();renderer.render(state);}
-function end(){cancelAnimationFrame(raf);clearTower();pointer=null;heldClient=null;if(!sent){sent=true;window.dispatchEvent(new CustomEvent('idiots:game-result',{detail:{game:'campus-line',score:scoreGame(state),runId}}));}const won=state.phase==='won';cover(won?'êµìˆ˜ë‹˜ì„ ì§€ì¼°ì–´ìš”!':'ë‹¤ìŒ ë‹¹ë²ˆë„ ë¶€íƒí•´ìš”.',`ë³´ë‚¸ í‹°ë…¸ ${state.saved}ëª… Â· ${state.score}ì . ${won?'ëª¨ë‘ ë¬´ì‚¬ížˆ ë°”ê¹¥ìœ¼ë¡œ!':'ì‹œì„¤ì„ ë³´ì¡°ë¡œ ì“°ê³  í‹°ë…¸ë¥¼ ë©€ë¦¬ ë˜ì ¸ ë³´ì„¸ìš”.'}`,won?'MISSION COMPLETE':'RETRY / ë‹¤ì‹œ í•  ìˆ˜ ìžˆì–´ìš”','ë‹¤ì‹œ í”Œë ˆì´');updateUI();$('#start').focus({preventScroll:true});}
+function pause(){if(!command(state,'pause'))return;clearTower();pointer=null;heldClient=null;samples=[];cancelAnimationFrame(raf);cover('잠깐 쉬어가요.','시간과 시설, 티노의 움직임이 모두 멈췄어요.','PAUSED','계속하기');updateUI();renderer.render(state);}
+function end(){cancelAnimationFrame(raf);clearTower();pointer=null;heldClient=null;if(!sent){sent=true;window.dispatchEvent(new CustomEvent('idiots:game-result',{detail:{game:'campus-line',score:scoreGame(state),runId}}));}const won=state.phase==='won';cover(won?'교수님을 지켰어요!':'다음 당번도 부탁해요.',`보낸 티노 ${state.saved}명 · ${state.score}점. ${won?'모두 무사히 바깥으로!':'시설을 보조로 쓰고 티노를 멀리 던져 보세요.'}`,won?'MISSION COMPLETE':'RETRY / 다시 할 수 있어요','다시 플레이');updateUI();$('#start').focus({preventScroll:true});}
 function loop(now){if(state.phase!=='playing')return;const dt=last?Math.min(.10,(now-last)/1000):0;last=now;panWhileDragging(dt);acc+=dt;while(acc>=STEP&&state.phase==='playing'){step(state);acc-=STEP;}renderer.render(state);updateTargets();if(now-lastUI>100){updateUI();lastUI=now;}if(['won','lost'].includes(state.phase))end();else raf=requestAnimationFrame(loop);}
 function run(){last=0;acc=0;$('#cover').hidden=true;updateUI();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}
 $('#start').addEventListener('click',()=>{if(state.phase==='paused')command(state,'resume');else{state=createGame();selected=null;sent=false;panTo(ZONES[0].focus);updateMapNav();$('#placement-note').textContent=placementHelp;runId=crypto.randomUUID();command(state,'start');}run();});
@@ -142,4 +142,4 @@ $('#throw-tino').addEventListener('click',()=>{const u=state.units.find(u=>u.id=
 $('#help').addEventListener('click',()=>{pause();$('#guide').hidden=!$('#guide').hidden;$('#help').setAttribute('aria-expanded',String(!$('#guide').hidden));});$('#close-help').addEventListener('click',()=>{$('#guide').hidden=true;$('#help').setAttribute('aria-expanded','false');$('#help').focus();});
 game.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#guide').hidden){e.preventDefault();$('#guide').hidden=true;$('#help').setAttribute('aria-expanded','false');$('#help').focus();return;}if(e.key==='Escape'||(e.key.toLowerCase()==='p'&&!/SELECT|INPUT/.test(e.target.tagName))){e.preventDefault();if(state.phase==='paused'){command(state,'resume');run();}else pause();}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});window.addEventListener('blur',pause);window.addEventListener('pagehide',pause);window.addEventListener('resize',()=>{if(pointer!==null||towerDrag)pause();updateMapNav();});
-try{renderer=createRenderer(stage,await loadArt(),matchMedia('(prefers-reduced-motion:reduce)').matches);renderer.render(state);$('#start').disabled=false;$('#start').textContent='ë‹¹ë²ˆ ì‹œìž‘';updateMapNav();updateUI();}catch(e){$('#cover-title').textContent='ê·¸ë¦¼ì„ ë¶ˆëŸ¬ì˜¤ì§€ ëª»í–ˆì–´ìš”.';$('#cover-description').textContent='ì—°ê²°ì„ í™•ì¸í•˜ê³  ìƒˆë¡œê³ ì¹¨í•´ ì£¼ì„¸ìš”.';console.error(e);}
+try{renderer=createRenderer(stage,await loadArt(),matchMedia('(prefers-reduced-motion:reduce)').matches);renderer.render(state);$('#start').disabled=false;$('#start').textContent='당번 시작';updateMapNav();updateUI();}catch(e){$('#cover-title').textContent='그림을 불러오지 못했어요.';$('#cover-description').textContent='연결을 확인하고 새로고침해 주세요.';console.error(e);}

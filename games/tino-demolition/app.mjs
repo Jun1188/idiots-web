@@ -20,20 +20,20 @@ function effectSound(kind){
 $('#sound-enabled').addEventListener('change',async event=>{
  soundEnabled=event.target.checked;if(!soundEnabled)return;
  try{const Context=window.AudioContext||window.webkitAudioContext;if(!Context)throw new Error('unsupported');audioContext ||= new Context();await audioContext.resume();effectSound('launch');}
- catch(_){soundEnabled=false;event.target.checked=false;announce('ì´ ë¸Œë¼ìš°ì €ì—ì„œ íš¨ê³¼ìŒì„ ì‚¬ìš©í•  ìˆ˜ ì—†ì–´ìš”.');}
+ catch(_){soundEnabled=false;event.target.checked=false;announce('이 브라우저에서 효과음을 사용할 수 없어요.');}
 });
 function announce(text){$('#announcement').textContent=text;}
 function targetText(){
-  if(!preview?.impact)return 'ê¶¤ì ì„ ì¡°ì ˆí•´ ë³´ì„¸ìš”';
+  if(!preview?.impact)return '궤적을 조절해 보세요';
   const hit=preview.impact;
   if(hit.type==='block'){
     const b=state.blocks.find(b=>b.id===hit.id);
-    const facadeLabel={brick:'ë²½ëŒ ì¡°ê°',glass:'ìœ ë¦¬ ì¡°ê°',pillar:'ë°›ì¹¨ ì¡°ê°',roof:'ì²˜ë§ˆ ì¡°ê°'};
-    const label={pin:'ì›í†µ ìŠ¤í† í¼',roller:'êµ´ëŸ¬ê°€ëŠ” ì›í†µ',domino:'ë„ë¯¸ë…¸'}[b.mechanic]||(b.facadeParent&&facadeLabel[b.kind])||MATERIALS[b.kind].label;
+    const facadeLabel={brick:'벽돌 조각',glass:'유리 조각',pillar:'받침 조각',roof:'처마 조각'};
+    const label={pin:'원통 스토퍼',roller:'굴러가는 원통',domino:'도미노'}[b.mechanic]||(b.facadeParent&&facadeLabel[b.kind])||MATERIALS[b.kind].label;
     const roof=hit.roofStrike||hit.rooftop;
-    return `${roof?'ì˜¥ìƒ ë‚™í•˜ íƒ€ê²©':'ì²« ì¶©ëŒ'}: ${label}${b.hp<b.maxHp?' Â· ì†ìƒë¨':''}`;
+    return `${roof?'옥상 낙하 타격':'첫 충돌'}: ${label}${b.hp<b.maxHp?' · 손상됨':''}`;
   }
-  return hit.type==='barrier'?'ê°€ë¦¼ë§‰ì— ë§‰í˜€ìš”. ê°ë„ë¥¼ ë†’ì—¬ë³´ì„¸ìš”.':hit.type==='ground'?'ë°”ë‹¥ì— ë‹¿ì•„ìš”. ì„¸ê¸°Â·ê°ë„ë¥¼ ì¡°ì ˆí•˜ì„¸ìš”.':'í™”ë©´ ë°–ìœ¼ë¡œ ë²—ì–´ë‚˜ìš”.';
+  return hit.type==='barrier'?'가림막에 막혀요. 각도를 높여보세요.':hit.type==='ground'?'바닥에 닿아요. 세기·각도를 조절하세요.':'화면 밖으로 벗어나요.';
 }
 function refresh(){
   const definition=LEVELS[state.level];
@@ -46,27 +46,27 @@ function refresh(){
   canvas.dataset.bonusScore=String(state.bonusScore);canvas.dataset.bonusRemaining=String(state.targets.filter(t=>!t.collected).length);
   canvas.dataset.angle=String(state.angle);canvas.dataset.power=String(state.power);
   $('#level-name').textContent=definition.name;
-  $('#ammo').textContent=`ë‚¨ì€ ë°œ ${state.shotsLeft} / ${definition.shots}`;
-  $('#damage').textContent=`ë¶•ê´´ ${Math.round(progress.destroyed/parentCount*100)}%`;
-  const goal=$('#stage-goal'),goalText=`í•„ìˆ˜ ëª¨í˜• ${progress.collected}/${progress.total} Â· ë¶•ê´´ ${Math.min(progress.destroyed,progress.needed)}/${progress.needed}`;
+  $('#ammo').textContent=`남은 발 ${state.shotsLeft} / ${definition.shots}`;
+  $('#damage').textContent=`붕괴 ${Math.round(progress.destroyed/parentCount*100)}%`;
+  const goal=$('#stage-goal'),goalText=`필수 모형 ${progress.collected}/${progress.total} · 붕괴 ${Math.min(progress.destroyed,progress.needed)}/${progress.needed}`;
   if(goal.textContent!==goalText)goal.textContent=goalText;
   const roofMobs=state.targets.filter(t=>t.rooftop&&!t.required), roofProgress=$('#roof-progress');
-  const roofText=`ì˜¥ìƒ ë³´ë„ˆìŠ¤ ${roofMobs.filter(t=>t.collected).length}/${roofMobs.length}`;
+  const roofText=`옥상 보너스 ${roofMobs.filter(t=>t.collected).length}/${roofMobs.length}`;
   roofProgress.hidden=!roofMobs.length;if(roofProgress.textContent!==roofText)roofProgress.textContent=roofText;
-  $('#remaining').textContent=`ë‚¨ì€ ì¡°ê° ${alive}ê°œ Â· ë³´ë„ˆìŠ¤ ${state.bonusScore}ì `;
+  $('#remaining').textContent=`남은 조각 ${alive}개 · 보너스 ${state.bonusScore}점`;
   $('#charge').value=state.power;
-  $('#angle-value').textContent=`${state.angle}Â°`;$('#power-value').textContent=`${state.power}%`;
+  $('#angle-value').textContent=`${state.angle}°`;$('#power-value').textContent=`${state.power}%`;
   const aiming=loaded&&state.phase==='aim';
   $('#aim-handle').disabled=!aiming;$('#aim-handle').hidden=!aiming;
   document.querySelectorAll('[name=ammo-type]').forEach(input=>{input.disabled=!aiming||Boolean(drag);input.checked=input.value===state.ammoType;});
   $('#undo').disabled=!loaded||!state.lastShot||state.phase==='paused';
   $('#reset').disabled=!loaded;
   $('#pause').disabled=!loaded||['won','lost'].includes(state.phase);
-  $('#pause').textContent=state.phase==='paused'?'ê³„ì†í•˜ê¸°':'ì¼ì‹œì •ì§€';
+  $('#pause').textContent=state.phase==='paused'?'계속하기':'일시정지';
   const roofHit=Boolean(state.lastImpact?.roofStrike||state.lastImpact?.rooftop||state.events.some(e=>e.type==='roof-impact'&&e.time>=state.lastImpact?.at));
-  $('#target').textContent=state.phase==='aim'?targetText():state.phase==='flight'?'í‹°ë…¸ ë¹„í–‰ ì¤‘':state.phase==='settling'?(roofHit?'ì˜¥ìƒ ëª…ì¤‘ Â· ì§€ë¶• ì¡°ê°ì´ í”ë“¤ë ¤ìš”':'ì¶©ëŒê³¼ ì—°ì‡„ë¥¼ ì§€ì¼œë³´ì„¸ìš”'):state.phase==='paused'?'ì¼ì‹œì •ì§€ Â· ì¡°ì¤€ê³¼ ë¹„í–‰ì´ ë©ˆì·„ì–´ìš”.':state.phase==='won'?'í¼ì¦ ì™„ë£Œ':'ë‚¨ì€ ë°œì„ ëª¨ë‘ ì‚¬ìš©í–ˆì–´ìš”.';
+  $('#target').textContent=state.phase==='aim'?targetText():state.phase==='flight'?'티노 비행 중':state.phase==='settling'?(roofHit?'옥상 명중 · 지붕 조각이 흔들려요':'충돌과 연쇄를 지켜보세요'):state.phase==='paused'?'일시정지 · 조준과 비행이 멈췄어요.':state.phase==='won'?'퍼즐 완료':'남은 발을 모두 사용했어요.';
   $('#brief').textContent=definition.brief;
-  const feedback=state.shotDestroyed?`${state.shotDestroyed}ê°œ ${state.shotDestroyed>1?'ì—°ì‡„ íŒŒê´´':'íŒŒê´´'}`:'';
+  const feedback=state.shotDestroyed?`${state.shotDestroyed}개 ${state.shotDestroyed>1?'연쇄 파괴':'파괴'}`:'';
   if($('#shot-feedback').textContent!==feedback)$('#shot-feedback').textContent=feedback;
   const key=runId+':'+state.used+':'+(state.undoCount||0);
   if(key!==shotKey){shotKey=key;materialHits=new Map();}
@@ -77,8 +77,8 @@ function refresh(){
   const hits=[...materialHits.values()], glass=hits.filter(e=>e.kind==='glass'&&e.broken).length, walls=hits.filter(e=>e.kind!=='glass'&&e.broken).length;
   const cracks=hits.filter(e=>!e.broken&&e.cracked).length;
   const chips=hits.length-glass-walls-cracks;
-  const feedbackParts=[roofHit&&'ì˜¥ìƒ ëª…ì¤‘',glass&&`ìœ ë¦¬ ì¡°ê° ${glass}ê°œ`,walls&&`ë¶€ìž¬ íƒˆë½ ${walls}ê°œ`,cracks&&`ê· ì—´ ${cracks}ê³³`,chips&&`ì¶©ê²© ${chips}ê³³`].filter(Boolean);
-  const material=$('#material-feedback'),feedbackText=feedbackParts.join(' Â· ');
+  const feedbackParts=[roofHit&&'옥상 명중',glass&&`유리 조각 ${glass}개`,walls&&`부재 탈락 ${walls}개`,cracks&&`균열 ${cracks}곳`,chips&&`충격 ${chips}곳`].filter(Boolean);
+  const material=$('#material-feedback'),feedbackText=feedbackParts.join(' · ');
   if(material.textContent!==feedbackText)material.textContent=feedbackText;material.hidden=!feedbackText;
   const finished=['won','lost'].includes(state.phase);
   $('#result').hidden=!finished;
@@ -91,9 +91,9 @@ function refresh(){
       if(window.parent!==window)window.parent.postMessage({type:'idiots:game-result',...detail},location.origin);
     }
     const won=state.phase==='won';
-    $('#result-title').textContent=won?'í¼ì¦ ì™„ë£Œ':'í•œ ë²ˆ ë” ì¡°ì¤€í•´ ë³¼ê¹Œìš”?';
-    $('#result-description').textContent=`${zoneScore(state).toLocaleString('ko-KR')}ì  Â· ${state.used}ë°œ ì‚¬ìš© Â· ${won?`ë³„ ${state.stars}ê°œ`:'ë°œì‚¬ íšŸìˆ˜ ì†Œì§„'}`;
-    $('#next').textContent=state.level<LEVELS.length-1?'ë‹¤ìŒ êµ¬ì— â†’':'ì²˜ìŒë¶€í„° ë‹¤ì‹œ';
+    $('#result-title').textContent=won?'퍼즐 완료':'한 번 더 조준해 볼까요?';
+    $('#result-description').textContent=`${zoneScore(state).toLocaleString('ko-KR')}점 · ${state.used}발 사용 · ${won?`별 ${state.stars}개`:'발사 횟수 소진'}`;
+    $('#next').textContent=state.level<LEVELS.length-1?'다음 구역 →':'처음부터 다시';
   }
 }
 function camera(reset=false,follow=true){
@@ -128,16 +128,16 @@ function loop(now){
   paint();refresh();
   if(state.phase!==lastPhase){
     if(state.phase==='settling'){effectSound(state.ammoType==='glass'?'glass':'impact');}
-    if(state.phase==='settling')announce(state.lastImpact.type==='block'?`ëª…ì¤‘! í•„ìˆ˜ ëª¨í˜• ${levelGoal(state).total-levelGoal(state).collected}ê°œ ë‚¨ìŒ.`:'ë¹—ë‚˜ê°”ì–´ìš”. ë‹¤ìŒ ë°œì€ ê¶¤ì ì˜ ëì„ í™•ì¸í•˜ì„¸ìš”.');
-    if(state.phase==='aim'&&lastPhase==='settling'){const goal=levelGoal(state);announce(`ì´ë²ˆ ë°œë¡œ ë¶€ìž¬ ${state.shotDestroyed}ê°œ ë¶•ê´´ Â· í•„ìˆ˜ ëª¨í˜• ${goal.collected}/${goal.total}.`);}
-    if(state.phase==='won')announce(`${LEVELS[state.level].name} ì™„ë£Œ. ${state.used}ë°œ, ë³„ ${state.stars}ê°œ.`);
-    if(state.phase==='lost')announce('ë‚¨ì€ ë°œì„ ëª¨ë‘ ì‚¬ìš©í–ˆìŠµë‹ˆë‹¤. ì ìˆ˜ë¥¼ í™•ì¸í•˜ê³  ë‹¤ìŒ êµ¬ì—ìœ¼ë¡œ ì´ë™í•  ìˆ˜ ìžˆì–´ìš”.');
+    if(state.phase==='settling')announce(state.lastImpact.type==='block'?`명중! 필수 모형 ${levelGoal(state).total-levelGoal(state).collected}개 남음.`:'빗나갔어요. 다음 발은 궤적의 끝을 확인하세요.');
+    if(state.phase==='aim'&&lastPhase==='settling'){const goal=levelGoal(state);announce(`이번 발로 부재 ${state.shotDestroyed}개 붕괴 · 필수 모형 ${goal.collected}/${goal.total}.`);}
+    if(state.phase==='won')announce(`${LEVELS[state.level].name} 완료. ${state.used}발, 별 ${state.stars}개.`);
+    if(state.phase==='lost')announce('남은 발을 모두 사용했습니다. 점수를 확인하고 다음 구역으로 이동할 수 있어요.');
     lastPhase=state.phase;
   }
   if(['flight','settling'].includes(state.phase))raf=requestAnimationFrame(loop);
   else{stopLoop();if(state.phase==='aim'){camera(true);aim();}else $('#next').focus({preventScroll:true});}
 }
-function launch(){cancelAnimationFrame(chargeFrame);chargeFrame=0;if(!loaded||!fire(state))return;drag=null;canvas.classList.remove('aiming');preview=null;lastPhase='flight';refresh();effectSound('launch');announce('ë°œì‚¬!');raf=requestAnimationFrame(loop);}
+function launch(){cancelAnimationFrame(chargeFrame);chargeFrame=0;if(!loaded||!fire(state))return;drag=null;canvas.classList.remove('aiming');preview=null;lastPhase='flight';refresh();effectSound('launch');announce('발사!');raf=requestAnimationFrame(loop);}
 function reset(level=state.level){cancelCharge();stopLoop();runId=crypto.randomUUID();resultSent=false;state=createGame(level);
  const address=new URL(location.href);address.searchParams.set('stage',stageKeys[state.level]);
  if(address.href!==location.href)history.replaceState(null,'',address);
@@ -146,15 +146,15 @@ function togglePause(force=false){
   if(!loaded)return;
   cancelCharge();
   if(state.phase==='paused'&&!force){resume(state);lastPhase=state.phase;if(['flight','settling'].includes(state.phase))raf=requestAnimationFrame(loop);refresh();paint();return;}
-  if(pause(state)){stopLoop();drag=null;canvas.classList.remove('aiming');refresh();paint();announce('ì¼ì‹œì •ì§€í–ˆìŠµë‹ˆë‹¤. ê³„ì†í•˜ê¸°ë¥¼ ëˆ„ë¥´ë©´ ì´ì–´ì§‘ë‹ˆë‹¤.');}
+  if(pause(state)){stopLoop();drag=null;canvas.classList.remove('aiming');refresh();paint();announce('일시정지했습니다. 계속하기를 누르면 이어집니다.');}
 }
 document.querySelectorAll('[name=ammo-type]').forEach(input=>input.addEventListener('change',()=>{if(selectAmmo(state,input.value))aim();}));
-$('#undo').addEventListener('click',()=>{if(undo(state)){cancelCharge();stopLoop();lastPhase='aim';camera(true);aim();announce('ë§ˆì§€ë§‰ í•œ ë°œì„ ë˜ëŒë ¸ìŠµë‹ˆë‹¤.');}});
+$('#undo').addEventListener('click',()=>{if(undo(state)){cancelCharge();stopLoop();lastPhase='aim';camera(true);aim();announce('마지막 한 발을 되돌렸습니다.');}});
 $('#reset').addEventListener('click',()=>reset());
 $('#next').addEventListener('click',()=>{reset(nextZone(state));$('#aim-handle').focus({preventScroll:true});});
 $('#pause').addEventListener('click',()=>togglePause());
-$('#overview').addEventListener('click',()=>{cancelCharge();const enabled=$('.stage-wrap').classList.toggle('overview');$('#overview').setAttribute('aria-pressed',String(enabled));$('#overview').textContent=enabled?'ê°€ê¹Œì´ ë³´ê¸°':'ë§µ ì „ì²´ ë³´ê¸°';camera(true);aim();});
-$('#fullscreen').addEventListener('click',async()=>{cancelCharge();try{if(document.fullscreenElement)await document.exitFullscreen();else{await root.requestFullscreen();root.focus({preventScroll:true});}}catch(_){announce('ì´ ë¸Œë¼ìš°ì €ì—ì„œëŠ” ì „ì²´ í™”ë©´ì„ ì§€ì›í•˜ì§€ ì•Šì•„ìš”. ê°€ë¡œë¡œ ëŒë¦¬ë©´ ë„“ê²Œ ë³¼ ìˆ˜ ìžˆì–´ìš”.');}});
+$('#overview').addEventListener('click',()=>{cancelCharge();const enabled=$('.stage-wrap').classList.toggle('overview');$('#overview').setAttribute('aria-pressed',String(enabled));$('#overview').textContent=enabled?'가까이 보기':'맵 전체 보기';camera(true);aim();});
+$('#fullscreen').addEventListener('click',async()=>{cancelCharge();try{if(document.fullscreenElement)await document.exitFullscreen();else{await root.requestFullscreen();root.focus({preventScroll:true});}}catch(_){announce('이 브라우저에서는 전체 화면을 지원하지 않아요. 가로로 돌리면 넓게 볼 수 있어요.');}});
 $('.stage-wrap').addEventListener('scroll',()=>{camera(false,false);},{passive:true});
 const coordinates=event=>{const r=canvas.getBoundingClientRect();return{x:(event.clientX-r.left)/r.width*WORLD.width,y:(event.clientY-r.top)/r.height*WORLD.height};};
 function tickCharge(now){
@@ -257,4 +257,4 @@ window.addEventListener('blur',()=>togglePause(true));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)togglePause(true);});
 window.addEventListener('pagehide',()=>togglePause(true));
 try{const art=await loadArt();renderer=createRenderer(canvas,art,reduced);$('#badge').src=renderer.badgeUrl();document.querySelectorAll('[data-ammo-art]').forEach(img=>img.src=renderer.spriteUrl(img.dataset.ammoArt));loaded=true;$('#loading').hidden=true;aim();}
-catch(error){$('#loading').textContent='ê·¸ë¦¼ì„ ë¶ˆëŸ¬ì˜¤ì§€ ëª»í–ˆì–´ìš”. ì—°ê²°ì„ í™•ì¸í•˜ê³  ìƒˆë¡œê³ ì¹¨í•´ ì£¼ì„¸ìš”.';console.error('Angry Tino art load failed',error);}
+catch(error){$('#loading').textContent='그림을 불러오지 못했어요. 연결을 확인하고 새로고침해 주세요.';console.error('Angry Tino art load failed',error);}

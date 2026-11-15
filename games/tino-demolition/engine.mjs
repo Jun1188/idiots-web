@@ -1,9 +1,9 @@
 /** Original deterministic projectile puzzle. Preview and play share this collision path. */
 export const WORLD = { width: 1600, height: 720, ground: 640, gravity: 380, radius: 24, origin: { x: 140, y: 550 } };
 export const AMMO = {
-  impact: {label:'ëŒê²© í‹°ë…¸',sprite:'fly',damage:1,radius:78,description:'í•œ ê³³ì— ê°•í•œ ì¶©ê²©'},
-  echo: {label:'ë¶ˆê½ƒ í‹°ë…¸',sprite:'celebrate',damage:.9,radius:172,description:'íƒ„ì°©ì  ì£¼ìœ„ë¡œ í¼ì§€ëŠ” íë°œ'},
-  glass: {label:'ëŒí’ í‹°ë…¸',sprite:'aim',damage:.9,radius:74,description:'íƒ„ì°©ì  ë„ˆë¨¸ë¥¼ ë°€ì–´ë‚´ëŠ” ì¶©ê²©íŒŒ'},
+  impact: {label:'돌격 티노',sprite:'fly',damage:1,radius:78,description:'한 곳에 강한 충격'},
+  echo: {label:'불꽃 티노',sprite:'celebrate',damage:.9,radius:172,description:'탄착점 주위로 퍼지는 폭발'},
+  glass: {label:'돌풍 티노',sprite:'aim',damage:.9,radius:74,description:'탄착점 너머를 밀어내는 충격파'},
 };
 export const chargePower = elapsed => Math.round(20 + 80 * Math.min(1,Math.max(0,elapsed)/1800));
 /** Pull behind/down like a slingshot; forward/up aiming remains available for touch. */
@@ -36,10 +36,10 @@ export const nextZone=s=>['won','lost'].includes(s.phase)?(s.level+1)%LEVELS.len
 export function selectAmmo(s,key){if(s.phase!=='aim'||!AMMO[key])return false;s.ammoType=key;return true;}
 export const DT = 1 / 120;
 export const MATERIALS = {
-  brick: { hp: 145, label: 'ë²½ëŒ ë¬´ëŠ¬ íŒ' },
-  glass: { hp: 95, label: 'ìœ ë¦¬ ë¬´ëŠ¬ íŒ' },
-  pillar: { hp: 170, label: 'ëª¨í˜• ë°›ì¹¨' },
-  roof: { hp: 85, label: 'ëª¨í˜• ìƒë‹¨' },
+  brick: { hp: 145, label: '벽돌 무늬 판' },
+  glass: { hp: 95, label: '유리 무늬 판' },
+  pillar: { hp: 170, label: '모형 받침' },
+  roof: { hp: 85, label: '모형 상단' },
 };
 // Shared assembled/destruction kit. Normalized part positions are not decorations
 // duplicated between scenes: the same part sprites become loose physics bodies.
@@ -246,13 +246,13 @@ const scoreMobs=definition=>definition.targetDefs.map(({support,anchor,y,kind,re
 // Rail points describe the visible surface, not invisible targeting helpers.
 // The roller centers ride these rails after a visible pin comes loose.
 export const LEVELS = [
- {name:'01 Â· ì‹œê³„íƒ‘ê³¼ ì¤‘ì•™ê´‘ìž¥',brief:'ë…¸ëž€ ìŠ¤í† í¼ë¥¼ ë§žížˆë©´ ì›í†µì´ ë‚®ì€ ìž¥ë‚œê° ë„ë¯¸ë…¸ë¡œ êµ´ëŸ¬ê°‘ë‹ˆë‹¤. ì‹œê³„íƒ‘ ìœ„ì™€ ë¨¼ ë°œíŒì˜ í‘œì‹ë„ ì±™ê¸°ì„¸ìš”.',shots:9,par:6,angle:20,power:80,clearRatio:.40,
+ {name:'01 · 시계탑과 중앙광장',brief:'노란 스토퍼를 맞히면 원통이 낮은 장난감 도미노로 굴러갑니다. 시계탑 위와 먼 발판의 표식도 챙기세요.',shots:9,par:6,angle:20,power:80,clearRatio:.40,
   blocks:stageOne(), bonus:[['aC','exam',.5,true,true],['aTR','exam',.76,false,true],['bToyC','professor'],['aTL','professor',.24,false,true]],
   rails:[{id:'clock-slide',points:[[475,475],[520,505],[565,539],[607,570]]}],barriers:[]},
- {name:'02 Â· Eë™ ì‹¤í—˜ëŒ€',brief:'ì•žìª½ ì‹¤í—˜ëŒ€ì™€ ë’¤ìª½ ë†’ì€ ë°œíŒì˜ í‘œì‹ì„ ì±™ê¸°ì„¸ìš”. ì•ž ì‹¤í—˜ëŒ€ì˜ ë…¸ëž€ ìŠ¤í† í¼ëŠ” ì¶”ë¥¼ êµ´ë ¤ ë³´ë‚¼ ìˆ˜ ìžˆì–´ìš”.',shots:10,par:7,angle:35,power:36,clearRatio:.44,
+ {name:'02 · E동 실험대',brief:'앞쪽 실험대와 뒤쪽 높은 발판의 표식을 챙기세요. 앞 실험대의 노란 스토퍼는 추를 굴려 보낼 수 있어요.',shots:10,par:7,angle:35,power:36,clearRatio:.44,
   blocks:stageTwo(), bonus:[['cToyB','exam'],['dToyC','professor'],['cC','exam',.62,false,true],['cC','professor',.30,false,true]],
   rails:[{id:'engineering-drop',points:[[546.5,452],[580,491],[616,524],[660,568]]}],barriers:[]},
- {name:'03 Â· TIP ìºë…¸í”¼ì™€ ê´‘ìž¥',brief:'ì™¼ìª½ ë°œíŒê³¼ ì˜¤ë¥¸ìª½ ë†’ì€ ìž¥ë‚œê° ìœ„ì˜ í‘œì‹ì„ ê°ê° ì±™ê¸°ì„¸ìš”. ì˜¤ë¥¸ìª½ ìŠ¤í† í¼ë¥¼ í’€ë©´ ì›í†µì´ ì™¼ìª½ìœ¼ë¡œ êµ´ëŸ¬ê°‘ë‹ˆë‹¤.',shots:12,par:8,angle:29,power:55,clearRatio:.48,
+ {name:'03 · TIP 캐노피와 광장',brief:'왼쪽 발판과 오른쪽 높은 장난감 위의 표식을 각각 챙기세요. 오른쪽 스토퍼를 풀면 원통이 왼쪽으로 굴러갑니다.',shots:12,par:8,angle:29,power:55,clearRatio:.48,
   blocks:stageThree(), bonus:[['fToyC','exam'],['fC','exam',.5,false,true],['gToyG','professor'],['fToyB','exam',.85,false],['fP','professor',.85,false,true]],
   rails:[{id:'tip-return',points:[[1362,468],[1308,502],[1262,535],[1226,562]]}],barriers:[]},
 ].map(panelize);

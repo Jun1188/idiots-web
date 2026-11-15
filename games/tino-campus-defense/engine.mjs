@@ -1,24 +1,24 @@
 /** Campus Window: deterministic grab-and-throw platform defense, no DOM or clocks. */
 export const WIDTH=1680, HEIGHT=580, STEP=1/120, DURATION=180, RECOVERY_X=1668, SKY_RETURN_Y=42;
-export const GROUND={id:'ground',name:'ì¤‘ì•™ í†µë¡œ',x:64,y:537,w:1616,zone:'west'};
+export const GROUND={id:'ground',name:'중앙 통로',x:64,y:537,w:1616,zone:'west'};
 export const ZONES=[
- {id:'west',name:'ì¤‘ì•™ê´€ ì•ž',x:0,end:535,focus:270},
- {id:'center',name:'Eë™ ì—°ê²°ë¶€',x:535,end:1138,focus:820},
- {id:'east',name:'TIP ì§„ìž…ë¶€',x:1138,end:1680,focus:1430}
+ {id:'west',name:'중앙관 앞',x:0,end:535,focus:270},
+ {id:'center',name:'E동 연결부',x:535,end:1138,focus:820},
+ {id:'east',name:'TIP 진입부',x:1138,end:1680,focus:1430}
 ];
 // Fictional campus cross-section. Walkable silhouette and drop hitboxes share these coordinates.
 export const MAIN_PLATFORMS=[
- {id:'east',name:'TIP ì˜¥ìƒ ë°í¬',x:1360,y:176,w:255,zone:'east'},
- {id:'upper',name:'TIP ìœ ë¦¬ í…Œë¼ìŠ¤',x:1145,y:238,w:202,zone:'east'},
- {id:'bridge',name:'Eë™ ë†’ì€ ì—°ê²°êµ',x:915,y:301,w:216,zone:'center'},
- {id:'middle',name:'Eë™ ìž‘ì—… ë°í¬',x:661,y:363,w:239,zone:'center'},
- {id:'court',name:'ì¤‘ì•™ ê³„ë‹¨ ê´‘ìž¥',x:433,y:421,w:214,zone:'west'},
- {id:'lower',name:'ì¤‘ì•™ê´€ í˜„ê´€ ìºë…¸í”¼',x:205,y:477,w:213,zone:'west'},
+ {id:'east',name:'TIP 옥상 데크',x:1360,y:176,w:255,zone:'east'},
+ {id:'upper',name:'TIP 유리 테라스',x:1145,y:238,w:202,zone:'east'},
+ {id:'bridge',name:'E동 높은 연결교',x:915,y:301,w:216,zone:'center'},
+ {id:'middle',name:'E동 작업 데크',x:661,y:363,w:239,zone:'center'},
+ {id:'court',name:'중앙 계단 광장',x:433,y:421,w:214,zone:'west'},
+ {id:'lower',name:'중앙관 현관 캐노피',x:205,y:477,w:213,zone:'west'},
  GROUND
  ];
 export const BRANCH_PLATFORMS=[
- {id:'loft',name:'ì¤‘ì•™ê´€ ì§§ì€ ë°œì½”ë‹ˆ',x:473,y:333,w:128,zone:'west'},
- {id:'arcade',name:'TIP í•˜ë¶€ íšŒëž‘',x:1139,y:446,w:328,zone:'east'}
+ {id:'loft',name:'중앙관 짧은 발코니',x:473,y:333,w:128,zone:'west'},
+ {id:'arcade',name:'TIP 하부 회랑',x:1139,y:446,w:328,zone:'east'}
 ];
 export const PLATFORMS=[...MAIN_PLATFORMS,...BRANCH_PLATFORMS].sort((a,b)=>a.y-b.y);
 export const PADS=PLATFORMS.flatMap(p=>Array.from({length:Math.floor((p.w-48)/48)+1},(_,i)=>({x:p.x+24+i*48,y:p.y,lane:p.name}))).filter(p=>p.y!==GROUND.y||p.x>=145);
@@ -28,18 +28,18 @@ export const ENTRIES={
  sky:{zone:'east',x:1599,air:true},centerSky:{zone:'center',x:1063,air:true}
 };
 export const ROUTES={
- approach:'ì¤‘ì•™ê´€ ì•ž í†µë¡œ',crossing:'Eë™ ì•ž í†µë¡œ',yard:'Eë™ ë°”ê¹¥ í†µë¡œ',ground:'TIP ë°”ê¹¥ í†µë¡œ',lower:'ì¤‘ì•™ê´€ ìºë…¸í”¼',court:'ì¤‘ì•™ ê´‘ìž¥',
- middle:'Eë™ ìž‘ì—… ë°í¬',bridge:'Eë™ ì—°ê²°êµ',upper:'TIP ìœ ë¦¬ í…Œë¼ìŠ¤',east:'TIP ì˜¥ìƒ ë°í¬',loft:'ì¤‘ì•™ê´€ ë°œì½”ë‹ˆ',arcade:'TIP í•˜ë¶€ íšŒëž‘',sky:'TIP ìƒê³µ',centerSky:'Eë™ ìƒê³µ'
+ approach:'중앙관 앞 통로',crossing:'E동 앞 통로',yard:'E동 바깥 통로',ground:'TIP 바깥 통로',lower:'중앙관 캐노피',court:'중앙 광장',
+ middle:'E동 작업 데크',bridge:'E동 연결교',upper:'TIP 유리 테라스',east:'TIP 옥상 데크',loft:'중앙관 발코니',arcade:'TIP 하부 회랑',sky:'TIP 상공',centerSky:'E동 상공'
 };
 const routeKey={w:'approach',c:'crossing',y:'yard',g:'ground',l:'lower',r:'court',m:'middle',b:'bridge',u:'upper',e:'east',f:'loft',d:'arcade',a:'sky',z:'centerSky'};
 const kindKey={n:'normal',s:'swift',t:'tank'};
 /** Five authored shifts. Combinations deliberately return to earlier regions during the final rush. */
 export const WAVE_PLAN=[
- {index:1,start:0,end:36,name:'ì¤‘ì•™ê´€ ì²« ìˆœì°°',brief:'ì¤‘ì•™ê´€ ì•ž í†µë¡œë¶€í„° ì‹œìž‘í•´ìš”. í‹°ë…¸ë¥¼ ë“¤ì–´ ì˜¬ë¦° ë’¤ ìœ„ë¡œ íŠ•ê²¨ ë³´ë‚´ ë³´ì„¸ìš”.',groups:[[1.5,'wn'],[5.2,'wn'],[9.2,'wn'],[13.2,'ws'],[17.6,'rn'],[20.5,'cn'],[24.2,'rn wn'],[29.2,'cn'],[33,'yn']]},
- {index:2,start:36,end:72,name:'Eë™ í•©ë¥˜',brief:'Eë™ì˜ ì•„ëž˜ í†µë¡œì™€ ì—°ê²°êµê°€ ë™ì‹œì— ì—´ë ¤ìš”. ì—°ê²°êµ ê³µê²©íƒ‘ì€ ë‘ ì¸µì„ ëª¨ë‘ ë§¡ì•„ìš”.',groups:[[37.2,'mn'],[39.3,'cn'],[42.3,'mn cs'],[45.5,'zn'],[48.2,'mn yn'],[51,'bs'],[54.3,'bn zn'],[57.4,'cn ms'],[60.2,'yt wn'],[63.4,'ms cn'],[67.7,'bn ys'],[70.4,'un']]},
- {index:3,start:72,end:108,name:'TIP ì˜¥ìƒ ì ê²€',brief:'TIP ì˜¥ìƒê³¼ í•˜ë¶€ íšŒëž‘ì´ ë™ì‹œì— ì—´ë ¤ìš”. ë†’ì€ ë°í¬ì™€ ë°”ë¡œ ì§€ìƒì— ë‹¿ëŠ” ì§€ë¦„ê¸¸ì„ ë‚˜ëˆ  ë§¡ìœ¼ì„¸ìš”.',groups:[[73.3,'et gn'],[76.1,'us an'],[79,'gs un'],[81.5,'en'],[83.7,'ut bs'],[85.9,'gt an'],[88.8,'an dn'],[92,'gs bn'],[94.8,'at'],[98.3,'en gs mn'],[101.5,'gt es rt'],[104.4,'bn gs']]},
- {index:4,start:108,end:144,name:'ê´‘ìž¥ ì—ë¥˜',brief:'ì¤‘ì•™ê´€ ë°œì½”ë‹ˆì—ì„œ ì˜¤ëŠ” í‹°ë…¸ê°€ ì§€ë¦„ê¸¸ì„ íƒ€ìš”. ì„œìª½ ê°ì†ìž¥ê³¼ ë™ìª½ ê³µê²©íƒ‘ìœ¼ë¡œ ë‘ êµ¬ì—ì„ ë§¡ì•„ ë³´ì„¸ìš”.',groups:[[108.9,'ln gt'],[111.5,'ls un an'],[114.3,'wt ms'],[117.3,'rn es gs'],[120,'ft zn'],[122.3,'rs mn wt'],[125.6,'ut gs ls'],[128.9,'at rn wn'],[132.1,'bs ws ln'],[135.7,'et ls gs'],[140.4,'lt ds bs yn']]},
- {index:5,start:144,end:180,name:'ì¢…ê°• ì „ ìˆœí™˜ ëŸ¬ì‹œ',brief:'ì¤‘ì•™ê´€Â·Eë™Â·TIPì— êµëŒ€ë¡œ ì••ë°•ì´ ë“¤ì–´ì™€ìš”. í™”ë©´ êµ¬ì— ë²„íŠ¼ìœ¼ë¡œ ìš°ì„ ìˆœìœ„ë¥¼ ë°”ê¿” ë³´ì„¸ìš”.',groups:[[144.6,'ls et ws'],[147.1,'bt an gt'],[149.9,'us ms ln'],[153,'wt rs at'],[155.5,'gs en mt'],[158.2,'lt bs cs'],[161,'es zn gt'],[163.8,'ls ut ms'],[166.2,'at cn lt'],[168.9,'ms ws un ys'],[171.8,'lt ds gs'],[174.3,'yt rs at'],[177.2,'us ft ws dn']]}
+ {index:1,start:0,end:36,name:'중앙관 첫 순찰',brief:'중앙관 앞 통로부터 시작해요. 티노를 들어 올린 뒤 위로 튕겨 보내 보세요.',groups:[[1.5,'wn'],[5.2,'wn'],[9.2,'wn'],[13.2,'ws'],[17.6,'rn'],[20.5,'cn'],[24.2,'rn wn'],[29.2,'cn'],[33,'yn']]},
+ {index:2,start:36,end:72,name:'E동 합류',brief:'E동의 아래 통로와 연결교가 동시에 열려요. 연결교 공격탑은 두 층을 모두 맡아요.',groups:[[37.2,'mn'],[39.3,'cn'],[42.3,'mn cs'],[45.5,'zn'],[48.2,'mn yn'],[51,'bs'],[54.3,'bn zn'],[57.4,'cn ms'],[60.2,'yt wn'],[63.4,'ms cn'],[67.7,'bn ys'],[70.4,'un']]},
+ {index:3,start:72,end:108,name:'TIP 옥상 점검',brief:'TIP 옥상과 하부 회랑이 동시에 열려요. 높은 데크와 바로 지상에 닿는 지름길을 나눠 맡으세요.',groups:[[73.3,'et gn'],[76.1,'us an'],[79,'gs un'],[81.5,'en'],[83.7,'ut bs'],[85.9,'gt an'],[88.8,'an dn'],[92,'gs bn'],[94.8,'at'],[98.3,'en gs mn'],[101.5,'gt es rt'],[104.4,'bn gs']]},
+ {index:4,start:108,end:144,name:'광장 역류',brief:'중앙관 발코니에서 오는 티노가 지름길을 타요. 서쪽 감속장과 동쪽 공격탑으로 두 구역을 맡아 보세요.',groups:[[108.9,'ln gt'],[111.5,'ls un an'],[114.3,'wt ms'],[117.3,'rn es gs'],[120,'ft zn'],[122.3,'rs mn wt'],[125.6,'ut gs ls'],[128.9,'at rn wn'],[132.1,'bs ws ln'],[135.7,'et ls gs'],[140.4,'lt ds bs yn']]},
+ {index:5,start:144,end:180,name:'종강 전 순환 러시',brief:'중앙관·E동·TIP에 교대로 압박이 들어와요. 화면 구역 버튼으로 우선순위를 바꿔 보세요.',groups:[[144.6,'ls et ws'],[147.1,'bt an gt'],[149.9,'us ms ln'],[153,'wt rs at'],[155.5,'gs en mt'],[158.2,'lt bs cs'],[161,'es zn gt'],[163.8,'ls ut ms'],[166.2,'at cn lt'],[168.9,'ms ws un ys'],[171.8,'lt ds gs'],[174.3,'yt rs at'],[177.2,'us ft ws dn']]}
 ];
 const GROUP_GAP=.43;
 export const SPAWN_PLAN=WAVE_PLAN.flatMap(w=>w.groups.flatMap(([at,codes])=>codes.split(' ').map((code,i)=>({at:at+i*GROUP_GAP,group:at,wave:w.index,route:routeKey[code[0]],kind:kindKey[code[1]]}))));
@@ -51,7 +51,7 @@ export function waveInfo(time){
  return {index:w.index,start:w.start,end:w.end,name:w.name,brief:w.brief,count:records.length,routes:[...new Set(records.map(e=>e.route))],nextAt:upcoming[0]?.at??null,nextRoutes:[...new Set(upcoming.map(e=>e.route))],nextKinds:[...new Set(upcoming.map(e=>e.kind))],nextZones:[...new Set(upcoming.map(e=>ENTRIES[e.route].zone))]};
 }
 export const UNIT_CAP=48;
-export const VARIANTS={normal:{name:'ê¸°ë³¸ í‹°ë…¸',speed:1,hp:1},swift:{name:'ì§ˆì£¼ í‹°ë…¸',speed:1.7,hp:1},tank:{name:'ê°‘ì˜· í‹°ë…¸',speed:.73,hp:3}};
+export const VARIANTS={normal:{name:'기본 티노',speed:1,hp:1},swift:{name:'질주 티노',speed:1.7,hp:1},tank:{name:'갑옷 티노',speed:.73,hp:3}};
 // Pointer drops snap to the nearest visible surface, but keep the chosen horizontal position.
 export function dropSite(x,y){
  if(!Number.isFinite(x)||!Number.isFinite(y))return null;
@@ -68,7 +68,7 @@ export function facilitySite(f){return f.site??PADS[f.slot];}
 export function occupiedSite(s,site){
  return Boolean(site)&&s.facilities.some(f=>{const a=facilitySite(f);return a.y===site.y&&Math.abs(a.x-site.x)<44;});
 }
-export const FACILITIES={signal:{name:'ê³µí•™ ë°©ì–´íƒ‘',cost:40,description:'ì£¼ë³€ì˜ í‹°ë…¸ì—ê²Œ ê°ì†ìž¥ì„ íŽ¼ì³ìš”'},bumper:{name:'ì „ìž ê³µê²©íƒ‘',cost:55,description:'ì•„ëž˜ í†µë¡œë¥¼ ê²¨ëƒ¥í•´ í‹°ë…¸ë¥¼ ë°€ì³ìš”'}};
+export const FACILITIES={signal:{name:'공학 방어탑',cost:40,description:'주변의 티노에게 감속장을 펼쳐요'},bumper:{name:'전자 공격탑',cost:55,description:'아래 통로를 겨냥해 티노를 밀쳐요'}};
 export function createGame(){return {phase:'ready',time:0,hp:10,energy:75,units:[],facilities:[],events:[],nextId:1,nextSpawn:SPAWN_PLAN[0].at,waveEvents:0,spawned:0,saved:0,leaked:0,held:null,score:0};}
 export function command(s,action,arg){
  if(action==='start'&&s.phase==='ready'){s.phase='playing';return true;}
@@ -137,8 +137,8 @@ export function step(s,dt=STEP){if(s.phase!=='playing')return;dt=Math.max(0,Math
  // off a catwalk, so they land on the next deck instead of dropping straight past it.
  if(!u.grounded){u.vx*=Math.pow(.85,dt);if(!u.thrown&&u.vx<0&&u.y>155)u.vx=Math.min(u.vx,-63);}
 
- if((u.thrown&&(u.x>=RECOVERY_X||(u.manualAirReturn&&u.y<=SKY_RETURN_Y&&u.vy<0)))||u.x>WIDTH+35||u.x< -35||u.y>HEIGHT+65){u.done=true;s.saved++;s.energy=Math.min(150,s.energy+5);s.events.push({at:s.time,x:Math.max(40,Math.min(WIDTH-40,u.x)),y:Math.min(HEIGHT-30,u.y),text:'+100 ìž˜ ê°€!'});}
- else if(u.grounded&&u.y>400&&u.x<105){u.done=true;s.hp--;s.leaked++;s.events.push({at:s.time,x:100,y:440,text:'F ì‹œí—˜ì§€ -1'});}
+ if((u.thrown&&(u.x>=RECOVERY_X||(u.manualAirReturn&&u.y<=SKY_RETURN_Y&&u.vy<0)))||u.x>WIDTH+35||u.x< -35||u.y>HEIGHT+65){u.done=true;s.saved++;s.energy=Math.min(150,s.energy+5);s.events.push({at:s.time,x:Math.max(40,Math.min(WIDTH-40,u.x)),y:Math.min(HEIGHT-30,u.y),text:'+100 잘 가!'});}
+ else if(u.grounded&&u.y>400&&u.x<105){u.done=true;s.hp--;s.leaked++;s.events.push({at:s.time,x:100,y:440,text:'F 시험지 -1'});}
  }
  s.units=s.units.filter(u=>!u.done);if(s.held!==null&&!s.units.some(u=>u.id===s.held))s.held=null;
  if(s.hp<=0){s.phase='lost';s.held=null;for(const u of s.units)u.held=false;}
