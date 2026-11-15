@@ -2,8 +2,8 @@
 export const WORLD = { width: 1600, height: 720, ground: 640, gravity: 380, radius: 24, origin: { x: 140, y: 550 } };
 export const AMMO = {
   impact: {label:'돌격 티노',sprite:'fly',damage:1,radius:60,description:'한 곳에 강한 충격'},
-  echo: {label:'파동 티노',sprite:'celebrate',damage:.85,radius:130,description:'주변 모형까지 넓은 충격'},
-  glass: {label:'연구 티노',sprite:'aim',damage:1,radius:72,description:'유리에는 두 배의 충격'},
+  echo: {label:'불꽃 티노',sprite:'burst-tino',damage:.9,radius:130,description:'탄착점 주위로 퍼지는 폭발'},
+  glass: {label:'돌풍 티노',sprite:'shock-tino',damage:.9,radius:54,description:'탄착점 너머를 밀어내는 충격파'},
 };
 export const chargePower = elapsed => Math.round(20 + 80 * Math.min(1,Math.max(0,elapsed)/1800));
 /** Pull behind/down like a slingshot; forward/up aiming remains available for touch. */
@@ -13,6 +13,25 @@ export function dragAngle(x,y,fallback=45){
  const upward=dx<0?dy:-dy;
  return Math.max(12,Math.min(80,Math.atan2(upward,Math.max(5,Math.abs(dx)))*180/Math.PI));
 }
+
+// Pointer aim is relative to where this finger grabbed the sling, not its offset
+// from the sprite centre. Freeze near vertical/centre rather than jumping sides.
+export function pointerAim(dx,dy,elapsed,angle=35,side=0){
+ const distance=Math.hypot(dx,dy);
+ if(distance<15)return {angle,power:chargePower(elapsed),side};
+ const sign=Math.sign(dx);
+ const direction=(Math.abs(dx)>=22&&(-dy*sign)>=6)?sign:side||(Math.abs(dx)>=12?sign:0);
+ if(!direction)return {angle,power:chargePower(elapsed),side};
+ if(dx*direction>=6){
+   const raw=Math.atan2(-dy*direction,Math.max(24,Math.abs(dx)))*180/Math.PI;
+   angle=Math.round(Math.max(12,Math.min(72,raw)));
+ }
+ // Pull is the coarse control; settling the finger adds a limited 26-point charge.
+ const pull=Math.min(1,Math.max(0,(distance-15)/135));
+ return {angle,power:Math.round(Math.min(100,20+60*pull+26*Math.min(1,elapsed/1350))),side:direction};
+}
+export const zoneScore=s=>s.blocks.filter(b=>b.hp<=0).length*100+s.bonusScore+(s.phase==='won'?500+s.stars*100:0);
+export const nextZone=s=>['won','lost'].includes(s.phase)?(s.level+1)%LEVELS.length:s.level;
 export function selectAmmo(s,key){if(s.phase!=='aim'||!AMMO[key])return false;s.ammoType=key;return true;}
 export const DT = 1 / 120;
 export const MATERIALS = {
@@ -21,6 +40,30 @@ export const MATERIALS = {
   pillar: { hp: 170, label: '건물 지지부' },
   roof: { hp: 85, label: '지붕' },
 };
+// Shared assembled/destruction kit. Normalized part positions are not decorations
+// duplicated between scenes: the same part sprites become loose physics bodies.
+const kitPart=(key,x,y,w,h,weight=1)=>({key,x,y,w,h,weight});
+export function campusParts(b){
+ const part=kitPart,beam=(x=0,y=.84,w=1,h=.16)=>part('kit-beam',x,y,w,h,1.45);
+ if(b.skin==='sportsroof')return [part('kit-louver',.09,.22,.82,.72),part('kit-arch',0,0,1,1,1.6),beam(0,.85,1,.15)];
+ if(b.skin==='crown')return [part('kit-fin',.04,0,.69,.94,1.3),part('kit-cap',.53,.32,.47,.66),beam(0,.88,1,.12)];
+ if(b.kind==='roof'){
+  if(b.theme==='research')return [part('kit-louver',.20,.04,.63,.87,1.15),beam(0,.76,1,.24)];
+  return [part('kit-cap',.04,.03,.92,.83,1.25),beam(0,.75,1,.25)];
+ }
+ if(b.kind==='pillar'){
+   const portal=b.skin==='pillar'||b.theme==='sports'?'kit-entry':'kit-glaze';
+   return [part(portal,.13,.07,.74,.80,.8),part('kit-pier',.01,.12,.19,.86,1.65),part('kit-pier',.80,.12,.19,.86,1.65),beam(0,0,1,.15),beam(0,.9,1,.1)];
+ }
+ if(b.theme==='tip')return [part('kit-glaze',.05,.06,.83,.83,.56),part('kit-fin',.75,0,.25,.91,1.13),beam(0,.84,1,.16)];
+ if(b.theme==='research')return [part('kit-glaze',0,.07,.72,.83,.52),part('kit-glaze',.68,.13,.32,.76,.46),beam()];
+ return [part('kit-brick',0,.05,.63,.84,1.2),part('kit-brick',.60,.11,.4,.78,1.1),beam()];
+}
+export function partBody(b,part){
+ const c=Math.cos(b.angle||0),s=Math.sin(b.angle||0),w=part.w*b.w,h=part.h*b.h;
+ const dx=(part.x+part.w/2-.5)*b.w,dy=(part.y+part.h/2-.5)*b.h;
+ return {x:b.x+b.w/2+dx*c-dy*s-w/2,y:b.y+b.h/2+dx*s+dy*c-h/2,w,h};
+}
 const block = (id, kind, x, y, w, h, supports = []) => ({ id, kind, x, y, w, h, supports, hp: MATERIALS[kind].hp, maxHp: MATERIALS[kind].hp });
 // Campus motifs: long brick teaching wings, a low sports hall and stepped TIP towers.
 // Uniformly scaled bays retain their window/slab proportions; roofs can span a gym.
@@ -49,11 +92,11 @@ function scoreMobs(blocks){
  });
 }
 export const LEVELS = [
- {name:'01 · 공학관 앞마당',brief:'낮고 긴 공학관과 높은 연구관 사이로 조준하세요. 옥상의 F 시험지와 가상 교수님 몹은 추가 점수입니다.',shots:20,par:15,angle:35,power:65,
+ {name:'01 · 공학관 앞마당',brief:'낮고 긴 공학관과 높은 연구관 사이로 조준하세요. 옥상의 F 시험지와 가상 교수님 몹은 추가 점수입니다.',shots:12,par:10,angle:35,power:65,
   blocks:[...campus('a',610,3,1,'brick',.8),...campus('b',1150,2,[1,2],'glass',.95,'research')],barriers:[]},
- {name:'02 · 체육관과 TIP',brief:'낮은 아치 지붕의 체육관 너머 TIP 타워를 공략하세요. 높은 층은 파괴 순서에 따라 점수 몹이 떨어집니다.',shots:20,par:16,angle:48,power:70,
+ {name:'02 · 체육관과 TIP',brief:'낮은 아치 지붕의 체육관 너머 TIP 타워를 공략하세요. 높은 층은 파괴 순서에 따라 점수 몹이 떨어집니다.',shots:10,par:8,angle:48,power:70,
   blocks:[...campus('c',650,2,0,'brick',1.15,'sports'),...campus('d',1170,2,[2,3],'glass',1,'tip')],barriers:[]},
- {name:'03 · 캠퍼스 스카이라인',brief:'작은 강의동·유리 연구동·높은 TIP 모형이 서로 떨어져 있습니다. 가까운 곳은 낮고 짧게, 먼 타워는 높게 쏘세요.',shots:28,par:23,angle:35,power:65,
+ {name:'03 · 캠퍼스 스카이라인',brief:'작은 강의동·유리 연구동·높은 TIP 모형이 서로 떨어져 있습니다. 가까운 곳은 낮고 짧게, 먼 타워는 높게 쏘세요.',shots:17,par:14,angle:35,power:65,
   blocks:[...campus('e',550,3,1,'brick',.7),...campus('f',960,2,1,'glass',.85,'research'),...campus('g',1335,2,[2,3],'glass',.85,'tip')],barriers:[]},
 ];
 export function createGame(level = 0) {
@@ -123,16 +166,15 @@ function event(s,type,data={}){s.events.push({...data,sequence:++s.eventId,type,
 function destroy(s,b,cause){
   if(b.hp<=0&&b.destroyed)return;
   b.hp=0;b.destroyed=true;
-  // Four actual facade fragments carry the source artwork, material and impact momentum.
-  // Glass does not delete its entire column: unsupported floors must fall and collide.
   const impulse=s.lastImpact?.type==='block'?Math.min(100,s.lastImpact.speed*.11):25;
-  const columns=b.kind==='glass'?3:2,rows=b.kind==='roof'?1:2;
-  for(let row=0;row<rows;row++)for(let col=0;col<columns;col++){
-    const fw=b.w/columns,fh=b.h/rows;
-    s.rubble.push({id:b.id+'-'+row+'-'+col,kind:b.kind,skin:b.skin,x:b.x+col*fw,y:b.y+row*fh,w:fw,h:fh,
-      crop:[col/columns,row/rows,1/columns,1/rows],vx:(b.vx||0)+impulse+(col-(columns-1)/2)*55,
-      vy:-(40+row*28+col*13),angle:b.angle||0,spin:(col%2?1:-1)*(1.5+row*.35),age:0,bounces:0});
-  }
+  const parts=campusParts(b);
+  parts.forEach((part,i)=>{
+    const mass=part.weight,body=partBody(b,part);
+    s.rubble.push({id:b.id+'-part-'+i,owner:b.id,key:part.key,kind:b.kind,...body,
+      crop:[0,0,1,1],mass,contacts:[],vx:(b.vx||0)+(impulse+(i-(parts.length-1)/2)*39)/mass,
+      vy:Math.min(35,(b.vy||0)*.19)-(65+i*12)/mass,angle:b.angle||0,
+      spin:(i%2?1:-1)*(1.6+i*.24)/mass,age:0,bounces:0});
+  });
   s.shotDestroyed++;
   event(s,'destroy',{id:b.id,kind:b.kind,cause,count:s.shotDestroyed,x:b.x+b.w/2,y:b.y+b.h/2});
 }
@@ -150,7 +192,7 @@ function updateTargets(s,dt){
 function collapse(s){
   let changed=true;
   while(changed){changed=false;for(const b of s.blocks.filter(b=>b.hp>0&&b.supports.length)){
-    if(!b.falling&&b.supports.every(id=>{const support=s.blocks.find(other=>other.id===id);return support.hp<=0||support.falling;})){b.falling=true;b.vy=0;b.fallAge=0;b.angle=0;
+    if(!b.falling&&b.supports.every(id=>{const support=s.blocks.find(other=>other.id===id);return !support||support.hp<=0||support.falling;})){b.falling=true;b.vy=0;b.fallAge=0;b.angle=0;
       const hit=s.lastImpact||{x:b.x+b.w/2,speed:240};
       b.vx=Math.max(-75,Math.min(75,(b.x+b.w/2-hit.x)*.2+hit.speed*.035));
       b.spin=(b.vx>=0?1:-1)*(.3+Math.min(.5,Math.abs(b.x+b.w/2-hit.x)/400));
@@ -163,10 +205,10 @@ function impact(s,p,hit){
   if(hit.type==='block'){
     const direct=s.blocks.find(b=>b.id===hit.id);
     const ammo=AMMO[p.ammoType]||AMMO.impact;
-    const damage=Math.max(45,Math.min(155,Math.hypot(p.vx,p.vy)**2*.00028))*ammo.damage*(p.ammoType==='glass'&&direct.kind==='glass'?2:1);
+    const damage=Math.max(45,Math.min(155,Math.hypot(p.vx,p.vy)**2*.00028))*ammo.damage;
     direct.hp-=damage;
     if(direct.hp<=0)destroy(s,direct,'hit');
-    for(const b of s.blocks.filter(b=>b.hp>0&&b.id!==hit.id)){
+    if(p.ammoType==='impact')for(const b of s.blocks.filter(b=>b.hp>0&&b.id!==hit.id)){
       const x=Math.max(b.x,Math.min(b.x+b.w,hit.x)),y=Math.max(b.y,Math.min(b.y+b.h,hit.y));
       const distance=Math.hypot(hit.x-x,hit.y-y);
       if(distance<ammo.radius){b.hp-=damage*.2*(1-distance/ammo.radius);if(b.hp<=0)destroy(s,b,'impact');}
@@ -177,17 +219,44 @@ function impact(s,p,hit){
     }
     collapse(s);
   }
+
+  if(hit.type==='block'||hit.type==='ground'){
+    if(p.ammoType==='echo'||p.ammoType==='glass'){
+      const kind=p.ammoType==='echo'?'blast':'shock';
+      // Delay propagation through the scene, independent of impact FPS.
+      s.pulse={kind,x:hit.x,y:hit.y,age:0,travel:0,seen:new Set(hit.id?[hit.id]:[]),dir:Math.sign(p.vx)||1};
+      event(s,kind,{x:hit.x,y:hit.y,dir:s.pulse.dir});
+    }
+  }
   s.phase='settling';s.settle=1.1;
+}
+
+function advancePulse(s,dt){
+ const pulse=s.pulse;if(!pulse)return;
+ const blast=pulse.kind==='blast',reach=blast?130:255;
+ pulse.age+=dt;pulse.travel=Math.min(reach,pulse.age*(blast?460:590));
+ for(const b of s.blocks.filter(b=>b.hp>0&&!pulse.seen.has(b.id))){
+   const x=Math.max(b.x,Math.min(b.x+b.w,pulse.x)),y=Math.max(b.y,Math.min(b.y+b.h,pulse.y));
+   const dx=(x-pulse.x)*pulse.dir,dy=Math.abs(y-pulse.y);
+   if(!blast&&((b.x+b.w*.5-pulse.x)*pulse.dir<=0||dy>46+Math.max(0,dx)*.18))continue;
+   const distance=blast?Math.hypot(dx,dy):Math.max(0,dx);
+   if(distance>pulse.travel)continue;
+   pulse.seen.add(b.id);const energy=(blast?112:96)*(1-.65*distance/reach);
+   b.hp-=energy;if(b.falling)b.vx+=pulse.dir*energy*.7;
+   event(s,'chain-hit',{id:b.id,x:b.x+b.w*.5,y:b.y+b.h*.5,energy});
+   if(b.hp<=0)destroy(s,b,pulse.kind);
+ }
+ collapse(s);if(pulse.travel>=reach)s.pulse=null;
 }
 export function fire(s){
   if(s.phase!=='aim'||s.shotsLeft<=0)return false;
   s.lastShot={blocks:structuredClone(s.blocks),targets:structuredClone(s.targets),bonusScore:s.bonusScore,shotsLeft:s.shotsLeft,used:s.used,angle:s.angle,power:s.power,ammoType:s.ammoType};
-  s.shotDestroyed=0;s.hitStop=0;s.rubble=[];s.projectile=projectileFor(s);s.shotsLeft--;s.used++;s.phase='flight';s.lastImpact=null;event(s,'launch');return true;
+  s.shotDestroyed=0;s.hitStop=0;s.pulse=null;s.rubble=[];s.projectile=projectileFor(s);s.shotsLeft--;s.used++;s.phase='flight';s.lastImpact=null;event(s,'launch');return true;
 }
 export function undo(s){
   if(!s.lastShot||s.phase==='paused')return false;
   const snapshot=s.lastShot;Object.assign(s,structuredClone(snapshot));
-  s.projectile=null;s.rubble=[];s.events=[];s.hitStop=0;s.shotDestroyed=0;s.lastImpact=null;s.lastShot=null;s.phase='aim';s.stars=0;s.undoCount++;return true;
+  s.projectile=null;s.pulse=null;s.rubble=[];s.events=[];s.hitStop=0;s.shotDestroyed=0;s.lastImpact=null;s.lastShot=null;s.phase='aim';s.stars=0;s.undoCount++;return true;
 }
 export function pause(s){if(!['aim','flight','settling'].includes(s.phase))return false;s.resumePhase=s.phase;s.phase='paused';return true;}
 export function resume(s){if(s.phase!=='paused')return false;s.phase=s.resumePhase;s.resumePhase=null;return true;}
@@ -201,7 +270,7 @@ export function step(s,dt=DT){
     s.projectile=result.next;
     if(result.hit)impact(s,result.next,result.hit);
   }else{
-    s.settle-=dt;
+    advancePulse(s,dt);s.settle-=dt;
     if(s.settle<=0&&!s.blocks.some(b=>b.hp>0&&b.falling)&&!s.targets.some(t=>!t.collected&&t.falling)){s.projectile=null;
       if(s.blocks.every(b=>b.hp<=0)){s.phase='won';s.stars=s.used<=LEVELS[s.level].par?3:s.shotsLeft>0?2:1;}
       else s.phase=s.shotsLeft>0?'aim':'lost';
@@ -220,7 +289,15 @@ export function step(s,dt=DT){
       if(ox>8&&oy>8&&!b.contacts.includes(other.id)){
         b.contacts.push(other.id);const energy=Math.min(32,Math.abs(b.vx)*.15+b.vy*.045);
         other.hp-=energy;event(s,'chain-hit',{id:other.id,x:other.x+other.w/2,y:other.y+other.h/2,energy});
-        b.vx*=.55;if(other.hp<=0){destroy(s,other,'side-impact');collapse(s);}
+        b.vx*=.55;
+        if(other.hp<=0){destroy(s,other,'side-impact');collapse(s);}
+        else if(s.lastImpact?.ammoType!=='impact'&&other.supports.length&&other.hp<other.maxHp*.31&&energy>=15){
+          // A heavily damaged elevated prop can tip off intact supports after a side collision.
+          other.falling=true;other.vy=0;other.fallAge=0;other.fallDelay=.025;
+          other.vx=b.vx*.8;other.spin=b.spin*.75;other.contacts=[b.id];
+          event(s,'topple',{id:other.id,x:other.x+other.w/2,y:other.y+other.h/2});
+          collapse(s);
+        }
       }
     }
     const oldBottom=b.y+b.h,nextBottom=oldBottom+b.vy*dt;
@@ -238,7 +315,14 @@ export function step(s,dt=DT){
   updateTargets(s,dt);
   for(const r of s.rubble){
     r.age+=dt;r.vy+=WORLD.gravity*dt;r.x+=r.vx*dt;r.y+=r.vy*dt;r.angle+=r.spin*dt;
-    if(r.y+r.h>WORLD.ground){r.y=WORLD.ground-r.h;if(r.vy>45&&r.bounces<2){r.vy=-r.vy*.22;r.bounces++;}else r.vy=0;r.vx*=.88;r.spin*=.7;}
+    // Debris reacts to adjacent intact kit pieces, but damage stays on the
+    // load-bearing modules so particle density cannot independently change score.
+    if(r.contacts.length<3&&r.age<1.4&&Math.abs(r.vx)>30){
+      const hit=s.blocks.find(b=>b.id!==r.owner&&b.hp>0&&!b.falling&&!r.contacts.includes(b.id)&&
+       r.x+r.w*.68>b.x&&r.x+r.w*.32<b.x+b.w&&r.y+r.h*.7>b.y&&r.y+r.h*.3<b.y+b.h);
+      if(hit){r.contacts.push(hit.id);r.vx*=-.25;r.vy-=20/r.mass;r.spin*=-.65;}
+    }
+    if(r.y+r.h>WORLD.ground){r.y=WORLD.ground-r.h;if(r.vy>45&&r.bounces<2){r.vy=-r.vy*(.34/Math.max(.8,r.mass));r.bounces++;}else r.vy=0;r.vx*=.88;r.spin*=.7;}
   }
   s.rubble=s.rubble.filter(r=>r.age<3).slice(-100);
 }

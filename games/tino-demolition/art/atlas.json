@@ -486,6 +486,227 @@
         64,
         112
       ]
+    },
+    "burst-tino": {
+      "file": "campus-facades.svg",
+      "rect": [
+        0,
+        1120,
+        96,
+        72
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "shock-tino": {
+      "file": "campus-facades.svg",
+      "rect": [
+        96,
+        1120,
+        96,
+        72
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "kit-pier": {
+      "file": "campus-facades.svg",
+      "rect": [
+        0,
+        1192,
+        96,
+        80
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "kit-beam": {
+      "file": "campus-facades.svg",
+      "rect": [
+        96,
+        1192,
+        96,
+        80
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "kit-brick": {
+      "file": "campus-facades.svg",
+      "rect": [
+        192,
+        1192,
+        96,
+        80
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "kit-glaze": {
+      "file": "campus-facades.svg",
+      "rect": [
+        288,
+        1192,
+        96,
+        80
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "kit-entry": {
+      "file": "campus-facades.svg",
+      "rect": [
+        0,
+        1272,
+        96,
+        80
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "kit-arch": {
+      "file": "campus-facades.svg",
+      "rect": [
+        96,
+        1272,
+        96,
+        80
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "kit-cap": {
+      "file": "campus-facades.svg",
+      "rect": [
+        192,
+        1272,
+        96,
+        80
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "kit-fin": {
+      "file": "campus-facades.svg",
+      "rect": [
+        288,
+        1272,
+        96,
+        80
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "kit-louver": {
+      "file": "campus-facades.svg",
+      "rect": [
+        0,
+        1352,
+        96,
+        80
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "fx-impact-hit": {
+      "file": "campus-facades.svg",
+      "rect": [
+        0,
+        1432,
+        96,
+        80
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "fx-impact-dust": {
+      "file": "campus-facades.svg",
+      "rect": [
+        96,
+        1432,
+        96,
+        80
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "fx-blast-flare": {
+      "file": "campus-facades.svg",
+      "rect": [
+        192,
+        1432,
+        96,
+        80
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "fx-blast-ring": {
+      "file": "campus-facades.svg",
+      "rect": [
+        288,
+        1432,
+        96,
+        80
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "fx-shock-front": {
+      "file": "campus-facades.svg",
+      "rect": [
+        0,
+        1512,
+        96,
+        80
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "fx-shock-tail": {
+      "file": "campus-facades.svg",
+      "rect": [
+        96,
+        1512,
+        96,
+        80
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ]
     }
   },
   "files": {
@@ -677,10 +898,10 @@
     },
     "campus-facades.svg": {
       "width": 384,
-      "height": 1120,
+      "height": 1592,
       "mode": "RGBA",
-      "bytes": 18492,
-      "sha256": "84a0579f2dfaaadd58891e72d7916f635b76f0c314984cc53ace2b7336676632",
+      "bytes": 23640,
+      "sha256": "cae01776ccb3cea651a821316fbdd9d195191304b4043fa155bd240e48fe4a16",
       "chunks": [],
       "sensitiveMarkerMatches": []
     }

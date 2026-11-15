@@ -1,4 +1,4 @@
-import { WORLD, AMMO } from './engine.mjs';
+import { WORLD, AMMO, campusParts, partBody } from './engine.mjs';
 // Artist-verified compact-body circle within fly crop; tail/speed lines are decorative.
 export const FLIGHT_BODY = { x:246, y:128, radius:128 };
 export async function loadArt(){
@@ -17,10 +17,7 @@ export function createRenderer(canvas,art,reducedMotion=false){
     ctx.drawImage(art.images[def.file],sx,sy,sw,sh,-w/2,-h/2,w,h);ctx.restore();
   }
   function fragment(r,alpha){
-    const def=art.atlas.sprites[`${r.skin||r.kind}-cracked`], [sx,sy,sw,sh]=def.rect;
-    const [cx,cy,cw,ch]=r.crop;
-    ctx.save();ctx.globalAlpha=alpha;ctx.translate(r.x+r.w/2,r.y+r.h/2);ctx.rotate(reducedMotion?0:r.angle);
-    ctx.drawImage(art.images[def.file],sx+cx*sw,sy+cy*sh,cw*sw,ch*sh,-r.w/2,-r.h/2,r.w,r.h);ctx.restore();
+    sprite(r.key,r.x,r.y,r.w,r.h,reducedMotion?0:r.angle,alpha);
   }
   const statePower=s=>Math.max(0,Math.min(1,(s.power-20)/80));
   function shadow(x,y,w){ctx.fillStyle='#26394242';ctx.beginPath();ctx.ellipse(x,y,w/2,5,0,0,Math.PI*2);ctx.fill();}
@@ -41,11 +38,20 @@ export function createRenderer(canvas,art,reducedMotion=false){
     // Separate the interactive model from the distant illustrated campus.
     for(const b of s.blocks.filter(b=>b.hp>0)){
       if(!b.supports.length)shadow(b.x+b.w/2,WORLD.ground+3,b.w+12);
-      sprite(`${b.skin||b.kind}-${b.hp<b.maxHp?'cracked':'intact'}`,b.x,b.y,b.w,b.h,b.falling&&!reducedMotion?(b.angle||0):0);
-      if(b.kind==='pillar'&&b.skin==='pillar'&&!b.falling){
-        ctx.fillStyle='#244956';ctx.fillRect(b.x-4,b.y+4,b.w+8,11);
-        ctx.fillStyle='#d9e5ca';ctx.font='bold 8px monospace';ctx.textAlign='center';ctx.fillText('MAIN ENTRANCE',b.x+b.w/2,b.y+12);
-        ctx.fillStyle='#e7dec5';ctx.fillRect(b.x+12,b.y+b.h-4,b.w-24,4);
+      const pose=reducedMotion&&b.angle?{...b,angle:0}:b;
+      const angle=pose.angle||0;
+      for(const part of campusParts(b)){
+        const {x,y,w,h}=partBody(pose,part);
+        sprite(part.key,x,y,w,h,angle);
+      }
+      // The damage overlay shares the same assembly pivot.
+      if(b.hp<b.maxHp*.79){
+        ctx.save();ctx.translate(b.x+b.w/2,b.y+b.h/2);ctx.rotate(angle);
+        ctx.strokeStyle='#31434c';ctx.lineWidth=3;ctx.beginPath();
+        ctx.moveTo(-b.w*.25,-b.h*.37);ctx.lineTo(-b.w*.07,-b.h*.14);
+        ctx.lineTo(-b.w*.13,b.h*.06);ctx.lineTo(b.w*.12,b.h*.28);
+        if(b.hp<b.maxHp*.46){ctx.moveTo(-b.w*.07,-b.h*.14);ctx.lineTo(b.w*.18,-b.h*.21);ctx.lineTo(b.w*.25,-b.h*.03);}
+        ctx.stroke();ctx.restore();
       }
       if(b.hp<b.maxHp){ctx.fillStyle='#163242';ctx.fillRect(b.x,b.y-10,b.w,6);ctx.fillStyle='#f7c66f';ctx.fillRect(b.x+1,b.y-9,(b.w-2)*Math.max(0,b.hp/b.maxHp),4);}
     }
@@ -126,12 +132,19 @@ export function createRenderer(canvas,art,reducedMotion=false){
       if(p.y<0){ctx.font='bold 20px system-ui';ctx.textAlign='center';ctx.fillStyle='#153745';ctx.fillText('↑ 티노',p.x,85);}
 
     }
-    for(const e of s.events.filter(e=>['impact','chain-hit'].includes(e.type)&&s.time-e.time<.55)){
-      const age=s.time-e.time,alpha=1-age/.55;
-      sprite('dust',e.x-60,e.y-30,120,73,0,reducedMotion?.35:alpha*.65);
-      if(!reducedMotion){
-        const color=s.lastImpact?.ammoType==='glass'?'#8de7e4':s.lastImpact?.ammoType==='echo'?'#a6c7ff':'#ffcf79';
-        ctx.strokeStyle=color;ctx.globalAlpha=alpha;ctx.lineWidth=4;ctx.beginPath();ctx.arc(e.x,e.y,18+age*85,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;
+    for(const e of s.events){
+      const age=s.time-e.time;
+      if(e.type==='chain-hit'&&age<.36){
+        sprite('fx-impact-dust',e.x-32,e.y-20,64,48,0,Math.max(0,(1-age/.36)*.55));
+      }else if(e.type==='impact'&&e.ammoType==='impact'&&e.hitType!=='miss'&&age<.38){
+        const size=age<.10?76:88+age*90;
+        sprite(age<.10?'fx-impact-hit':'fx-impact-dust',e.x-size/2,e.y-size/2,size,size,0,reducedMotion?.58:1-age/.40);
+      }else if(e.type==='blast'&&age<.52){
+        const size=Math.max(60,Math.min(260,age*920));
+        sprite(age<.15?'fx-blast-flare':'fx-blast-ring',e.x-size/2,e.y-size/2,size,size,0,reducedMotion?.52:1-age/.54);
+      }else if(e.type==='shock'&&age<.52){
+        const front=Math.max(16,Math.min(255,age*590)),size=76+age*53;
+        sprite(age<.14?'fx-shock-front':'fx-shock-tail',e.x+e.dir*front-size/2,e.y-size/2,size,size,e.dir<0?Math.PI:0,reducedMotion?.58:1-age/.55);
       }
     }
     const latest=s.events.findLast(e=>e.type==='destroy');

@@ -25,3 +25,11 @@ main{max-width:1800px;padding:12px 18px 24px}.title{padding:12px 0 14px;align-it
 /* Keep controls in the phone viewport; only the playfield is horizontally pannable. */
 @media(max-width:700px){.controls{grid-template-columns:minmax(0,1fr)}.controls>*{min-width:0}.ammo-choice{min-width:0;width:100%}.controls .actions button{min-width:0;flex:1 1 0}}
 @media(max-width:700px){.ammo-choice label{grid-template-columns:14px minmax(0,1fr);gap:3px;padding:5px;flex:1 1 0}.ammo-choice input{grid-column:1;grid-row:1;margin:0}.ammo-choice img{grid-column:2;grid-row:1;width:40px;height:36px;justify-self:center}.ammo-choice .ammo-name{grid-column:1/-1;grid-row:2;text-align:center}.ammo-choice small{grid-column:1/-1;grid-row:3;text-align:center;white-space:normal}.controls .actions button{padding:5px 4px;font-size:10px}}
+
+.map-nav{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;padding:8px 12px;background:#183341;color:#d9e8e3;text-align:center;font-size:12px}
+.map-nav button{min-height:44px;padding:4px 10px;font-size:12px}
+.stage-wrap.panning,.stage-wrap.panning canvas{cursor:grabbing}
+.stage-wrap:focus-visible,#aim-handle:focus-visible{outline:3px solid #ffe08b;outline-offset:-3px}
+@media(max-width:390px){.map-nav{padding-inline:6px;font-size:10px}.map-nav button{font-size:11px;padding-inline:5px}}
+.stage-scene{width:max(122%,900px)}
+.stage-wrap.overview .stage-scene{width:100%}
