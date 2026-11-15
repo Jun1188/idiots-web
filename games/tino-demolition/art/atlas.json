@@ -487,32 +487,6 @@
         112
       ]
     },
-    "burst-tino": {
-      "file": "campus-facades.svg",
-      "rect": [
-        0,
-        1120,
-        96,
-        72
-      ],
-      "anchor": [
-        0.5,
-        0.5
-      ]
-    },
-    "shock-tino": {
-      "file": "campus-facades.svg",
-      "rect": [
-        96,
-        1120,
-        96,
-        72
-      ],
-      "anchor": [
-        0.5,
-        0.5
-      ]
-    },
     "kit-pier": {
       "file": "campus-facades.svg",
       "rect": [
@@ -706,6 +680,513 @@
       "anchor": [
         0.5,
         0.5
+      ]
+    },
+    "hall-arch": {
+      "file": "hall-arch.svg",
+      "rect": [
+        0,
+        0,
+        240,
+        128
+      ],
+      "anchor": [
+        120.0,
+        64.0
+      ]
+    },
+    "hall-wing": {
+      "file": "hall-wing.svg",
+      "rect": [
+        0,
+        0,
+        240,
+        128
+      ],
+      "anchor": [
+        120.0,
+        64.0
+      ]
+    },
+    "engineering-ledger": {
+      "file": "engineering-ledger.svg",
+      "rect": [
+        0,
+        0,
+        240,
+        128
+      ],
+      "anchor": [
+        120.0,
+        64.0
+      ]
+    },
+    "engineering-stair": {
+      "file": "engineering-stair.svg",
+      "rect": [
+        0,
+        0,
+        240,
+        128
+      ],
+      "anchor": [
+        120.0,
+        64.0
+      ]
+    },
+    "tip-glass": {
+      "file": "tip-glass.svg",
+      "rect": [
+        0,
+        0,
+        240,
+        128
+      ],
+      "anchor": [
+        120.0,
+        64.0
+      ]
+    },
+    "tip-crown": {
+      "file": "tip-crown.svg",
+      "rect": [
+        0,
+        0,
+        240,
+        128
+      ],
+      "anchor": [
+        120.0,
+        64.0
+      ]
+    },
+    "bridge-span": {
+      "file": "bridge-span.svg",
+      "rect": [
+        0,
+        0,
+        240,
+        128
+      ],
+      "anchor": [
+        120.0,
+        64.0
+      ]
+    },
+    "release-wedge": {
+      "file": "release-wedge.svg",
+      "rect": [
+        0,
+        0,
+        240,
+        128
+      ],
+      "anchor": [
+        120,
+        64
+      ]
+    },
+    "foam-roller": {
+      "file": "foam-roller.svg",
+      "rect": [
+        0,
+        0,
+        240,
+        128
+      ],
+      "anchor": [
+        120,
+        64
+      ]
+    },
+    "foam-domino": {
+      "file": "foam-domino.svg",
+      "rect": [
+        0,
+        0,
+        96,
+        160
+      ],
+      "anchor": [
+        48,
+        80
+      ]
+    },
+    "hall-clock": {
+      "file": "hall-clock.svg",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64.0,
+        64.0
+      ]
+    },
+    "engineering-fin": {
+      "file": "engineering-fin.svg",
+      "rect": [
+        0,
+        0,
+        114,
+        128
+      ],
+      "anchor": [
+        57.0,
+        64.0
+      ]
+    },
+    "tip-link": {
+      "file": "tip-link.svg",
+      "rect": [
+        0,
+        0,
+        240,
+        128
+      ],
+      "anchor": [
+        120.0,
+        64.0
+      ]
+    },
+    "foam-counterweight": {
+      "file": "foam-counterweight.svg",
+      "rect": [
+        0,
+        0,
+        112,
+        120
+      ],
+      "anchor": [
+        56.0,
+        60.0
+      ]
+    },
+    "foam-stair-plinth": {
+      "file": "foam-stair-plinth.svg",
+      "rect": [
+        0,
+        0,
+        212,
+        128
+      ],
+      "anchor": [
+        106.0,
+        64.0
+      ]
+    },
+    "photo-central-tower": {
+      "file": "photo-central-tower.svg",
+      "rect": [
+        0,
+        0,
+        64,
+        65
+      ],
+      "anchor": [
+        32.0,
+        65
+      ]
+    },
+    "photo-central-top-left": {
+      "file": "photo-central-top-left.svg",
+      "rect": [
+        0,
+        0,
+        155,
+        51
+      ],
+      "anchor": [
+        77.5,
+        51
+      ]
+    },
+    "photo-central-top-right": {
+      "file": "photo-central-top-right.svg",
+      "rect": [
+        0,
+        0,
+        205,
+        51
+      ],
+      "anchor": [
+        102.5,
+        51
+      ]
+    },
+    "photo-central-mid-left": {
+      "file": "photo-central-mid-left.svg",
+      "rect": [
+        0,
+        0,
+        155,
+        41
+      ],
+      "anchor": [
+        77.5,
+        41
+      ]
+    },
+    "photo-central-mid-right": {
+      "file": "photo-central-mid-right.svg",
+      "rect": [
+        0,
+        0,
+        205,
+        41
+      ],
+      "anchor": [
+        102.5,
+        41
+      ]
+    },
+    "photo-central-base-left": {
+      "file": "photo-central-base-left.svg",
+      "rect": [
+        0,
+        0,
+        151,
+        51
+      ],
+      "anchor": [
+        75.5,
+        51
+      ]
+    },
+    "photo-central-base-pier": {
+      "file": "photo-central-base-pier.svg",
+      "rect": [
+        0,
+        0,
+        20,
+        51
+      ],
+      "anchor": [
+        10.0,
+        51
+      ]
+    },
+    "photo-central-base-door": {
+      "file": "photo-central-base-door.svg",
+      "rect": [
+        0,
+        0,
+        91,
+        51
+      ],
+      "anchor": [
+        45.5,
+        51
+      ]
+    },
+    "photo-central-base-right": {
+      "file": "photo-central-base-right.svg",
+      "rect": [
+        0,
+        0,
+        98,
+        51
+      ],
+      "anchor": [
+        49.0,
+        51
+      ]
+    },
+    "photo-e-roof": {
+      "file": "photo-e-roof.svg",
+      "rect": [
+        0,
+        0,
+        408,
+        21
+      ],
+      "anchor": [
+        204.0,
+        21
+      ]
+    },
+    "photo-e-end": {
+      "file": "photo-e-end.svg",
+      "rect": [
+        0,
+        0,
+        67,
+        122
+      ],
+      "anchor": [
+        33.5,
+        122
+      ]
+    },
+    "photo-e-upper-a": {
+      "file": "photo-e-upper-a.svg",
+      "rect": [
+        0,
+        0,
+        150,
+        63
+      ],
+      "anchor": [
+        75.0,
+        63
+      ]
+    },
+    "photo-e-upper-b": {
+      "file": "photo-e-upper-b.svg",
+      "rect": [
+        0,
+        0,
+        191,
+        63
+      ],
+      "anchor": [
+        95.5,
+        63
+      ]
+    },
+    "photo-e-lower-a": {
+      "file": "photo-e-lower-a.svg",
+      "rect": [
+        0,
+        0,
+        150,
+        59
+      ],
+      "anchor": [
+        75.0,
+        59
+      ]
+    },
+    "photo-e-lower-b": {
+      "file": "photo-e-lower-b.svg",
+      "rect": [
+        0,
+        0,
+        191,
+        59
+      ],
+      "anchor": [
+        95.5,
+        59
+      ]
+    },
+    "photo-e-base-a": {
+      "file": "photo-e-base-a.svg",
+      "rect": [
+        0,
+        0,
+        217,
+        33
+      ],
+      "anchor": [
+        108.5,
+        33
+      ]
+    },
+    "photo-e-base-b": {
+      "file": "photo-e-base-b.svg",
+      "rect": [
+        0,
+        0,
+        191,
+        33
+      ],
+      "anchor": [
+        95.5,
+        33
+      ]
+    },
+    "photo-tip-crown": {
+      "file": "photo-tip-crown.svg",
+      "rect": [
+        0,
+        0,
+        139,
+        46
+      ],
+      "anchor": [
+        69.5,
+        46
+      ]
+    },
+    "photo-tip-tower-left": {
+      "file": "photo-tip-tower-left.svg",
+      "rect": [
+        0,
+        0,
+        85,
+        124
+      ],
+      "anchor": [
+        42.5,
+        124
+      ]
+    },
+    "photo-tip-tower-right": {
+      "file": "photo-tip-tower-right.svg",
+      "rect": [
+        0,
+        0,
+        69,
+        124
+      ],
+      "anchor": [
+        34.5,
+        124
+      ]
+    },
+    "photo-tip-left-return": {
+      "file": "photo-tip-left-return.svg",
+      "rect": [
+        0,
+        0,
+        81,
+        130
+      ],
+      "anchor": [
+        40.5,
+        130
+      ]
+    },
+    "photo-tip-canopy": {
+      "file": "photo-tip-canopy.svg",
+      "rect": [
+        0,
+        0,
+        227,
+        27
+      ],
+      "anchor": [
+        113.5,
+        27
+      ]
+    },
+    "photo-tip-glass-left": {
+      "file": "photo-tip-glass-left.svg",
+      "rect": [
+        0,
+        0,
+        104,
+        103
+      ],
+      "anchor": [
+        52.0,
+        103
+      ]
+    },
+    "photo-tip-glass-right": {
+      "file": "photo-tip-glass-right.svg",
+      "rect": [
+        0,
+        0,
+        123,
+        103
+      ],
+      "anchor": [
+        61.5,
+        103
       ]
     }
   },
@@ -904,6 +1385,395 @@
       "sha256": "cae01776ccb3cea651a821316fbdd9d195191304b4043fa155bd240e48fe4a16",
       "chunks": [],
       "sensitiveMarkerMatches": []
+    },
+    "hall-arch.svg": {
+      "width": 240,
+      "height": 128,
+      "mode": "RGBA",
+      "bytes": 2148,
+      "sha256": "6c17c2c0149ae3117fb84fab5a0dfe2f137d6dedf6eff0a2ada90eb2400403dc",
+      "chunks": [],
+      "sensitiveMarkerMatches": []
+    },
+    "hall-wing.svg": {
+      "width": 240,
+      "height": 128,
+      "mode": "RGBA",
+      "bytes": 10234,
+      "sha256": "9c709505c3ee2cbe5ab882d03567618fdb2b000c9d56b88c7580d5a1afc69349",
+      "chunks": [],
+      "sensitiveMarkerMatches": []
+    },
+    "engineering-ledger.svg": {
+      "width": 240,
+      "height": 128,
+      "mode": "RGBA",
+      "bytes": 11463,
+      "sha256": "f4fdee96dcecd8f8abf69a4bc2ddd476a8c54ff8d776bd9586d8b53e214a55df",
+      "chunks": [],
+      "sensitiveMarkerMatches": []
+    },
+    "engineering-stair.svg": {
+      "width": 240,
+      "height": 128,
+      "mode": "RGBA",
+      "bytes": 2554,
+      "sha256": "93e4a985b99956be35152af15605b0cfbf9e2aeb2523544644e9b35cc02bfd50",
+      "chunks": [],
+      "sensitiveMarkerMatches": []
+    },
+    "tip-glass.svg": {
+      "width": 240,
+      "height": 128,
+      "mode": "RGBA",
+      "bytes": 7135,
+      "sha256": "2f28dcb4851189c3384b654d660b0f02ef411c42a85e81e025093b8130814120",
+      "chunks": [],
+      "sensitiveMarkerMatches": []
+    },
+    "tip-crown.svg": {
+      "width": 240,
+      "height": 128,
+      "mode": "RGBA",
+      "bytes": 2551,
+      "sha256": "e61e16689a751878357f194169a8018b6231b513b92417d0cc4385f7d186319b",
+      "chunks": [],
+      "sensitiveMarkerMatches": []
+    },
+    "bridge-span.svg": {
+      "width": 240,
+      "height": 128,
+      "mode": "RGBA",
+      "bytes": 1872,
+      "sha256": "aa617399c07226331dfaf694cf2be7ec9b67a32734b094d356bc577e3ff3525a",
+      "chunks": [],
+      "sensitiveMarkerMatches": []
+    },
+    "release-wedge.svg": {
+      "width": 240,
+      "height": 128,
+      "bytes": 484,
+      "sha256": "90fcd1b8e4ca78492e20435bf3012054bc226774e36e44a433aa29da7b7abc11"
+    },
+    "foam-roller.svg": {
+      "width": 240,
+      "height": 128,
+      "bytes": 640,
+      "sha256": "155f3b96f9567492531f22dc1aad40ae38335aed7c172f0f744a9b410ee8e0c1"
+    },
+    "foam-domino.svg": {
+      "width": 96,
+      "height": 160,
+      "bytes": 410,
+      "sha256": "0dfa026bcdfa66072d9931d1ca3c3bf0955104ab48bdc45ec5e343822318daa8"
+    },
+    "hall-clock.svg": {
+      "width": 128,
+      "height": 128,
+      "mode": "RGBA",
+      "bytes": 1105,
+      "sha256": "10bda67d587a4ce6de3e1bb4cb38232cfb13c561cf8ea36b291604b83da1189d",
+      "chunks": [],
+      "sensitiveMarkerMatches": []
+    },
+    "engineering-fin.svg": {
+      "width": 114,
+      "height": 128,
+      "mode": "RGBA",
+      "bytes": 943,
+      "sha256": "a7d1cb19791d2e2d11d4a058c99743b9c49961751b1c7f0821aa4b6b2a3340be",
+      "chunks": [],
+      "sensitiveMarkerMatches": []
+    },
+    "tip-link.svg": {
+      "width": 240,
+      "height": 128,
+      "mode": "RGBA",
+      "bytes": 2787,
+      "sha256": "7ab590692b6ef228424b1a55d226e960d506e3510725abde8b94f421cf229928",
+      "chunks": [],
+      "sensitiveMarkerMatches": []
+    },
+    "foam-counterweight.svg": {
+      "width": 112,
+      "height": 120,
+      "mode": "RGBA",
+      "bytes": 726,
+      "sha256": "3be87f9f6143b90812fda163767879d5c8dbad229747998283b31130eb71c65e",
+      "chunks": [],
+      "sensitiveMarkerMatches": []
+    },
+    "foam-stair-plinth.svg": {
+      "width": 212,
+      "height": 128,
+      "mode": "RGBA",
+      "bytes": 665,
+      "sha256": "94e919d782cb3e67e0806563a610e7d836beb0beca6d0a02df2c52ae6b87eb49",
+      "chunks": [],
+      "sensitiveMarkerMatches": []
+    },
+    "scene-courtyard.svg": {
+      "width": 1600,
+      "height": 720,
+      "mode": "RGBA",
+      "bytes": 111360,
+      "sha256": "728ee97ea40c034cba2cb47d794686a08f83c37ab29e4717e9b95bc678c1c389",
+      "chunks": [],
+      "sensitiveMarkerMatches": []
+    },
+    "scene-engineering.svg": {
+      "width": 1600,
+      "height": 720,
+      "mode": "RGBA",
+      "bytes": 111501,
+      "sha256": "cae2905df7ac133b19d41a215ae31c0ed5a4081811d6d8ed96e9b69f74a9663f",
+      "chunks": [],
+      "sensitiveMarkerMatches": []
+    },
+    "scene-tip.svg": {
+      "width": 1600,
+      "height": 720,
+      "mode": "RGBA",
+      "bytes": 113675,
+      "sha256": "0a75abca7d91c533b7503d4b34bb8ff6a975351be90df5748657dd3fdbb06040",
+      "chunks": [],
+      "sensitiveMarkerMatches": []
+    },
+    "photo-central-tower.svg": {
+      "width": 64,
+      "height": 65,
+      "mode": "SVG",
+      "bytes": 23800,
+      "sha256": "9a9089fe7aa16ff7b21ba013ffb1a7ce01e48ee1056b470daca1369061b728b2",
+      "sensitiveMarkerMatches": []
+    },
+    "photo-central-top-left.svg": {
+      "width": 155,
+      "height": 51,
+      "mode": "SVG",
+      "bytes": 23802,
+      "sha256": "2a06f893585d9f3cfb45a752d2acce26e368239ec7e08d82feedb5880666c659",
+      "sensitiveMarkerMatches": []
+    },
+    "photo-central-top-right.svg": {
+      "width": 205,
+      "height": 51,
+      "mode": "SVG",
+      "bytes": 23806,
+      "sha256": "2b8939b68fbfb3a65be8ca8f60bb1f5c17242f626de660f206a086592282431b",
+      "sensitiveMarkerMatches": []
+    },
+    "photo-central-mid-left.svg": {
+      "width": 155,
+      "height": 41,
+      "mode": "SVG",
+      "bytes": 23804,
+      "sha256": "a07a095f44714ffb6e11068c1b9ea2834eab06a122f5eedd8cf9867bf6647134",
+      "sensitiveMarkerMatches": []
+    },
+    "photo-central-mid-right.svg": {
+      "width": 205,
+      "height": 41,
+      "mode": "SVG",
+      "bytes": 23808,
+      "sha256": "3e45cf1a869b6c74b2a381cc1c98b4568bbf1ec7ebf878a4edc533d46b05479c",
+      "sensitiveMarkerMatches": []
+    },
+    "photo-central-base-left.svg": {
+      "width": 151,
+      "height": 51,
+      "mode": "SVG",
+      "bytes": 23804,
+      "sha256": "5fde3b7fca1cb2d764ed3bca04cfa19f84d48ffe850fd999ba0f7dddb9afaeae",
+      "sensitiveMarkerMatches": []
+    },
+    "photo-central-base-pier.svg": {
+      "width": 20,
+      "height": 51,
+      "mode": "SVG",
+      "bytes": 23804,
+      "sha256": "4170d1213afe49d5a0c1733a9321807f20405970f642555869e3cf71788b17ea",
+      "sensitiveMarkerMatches": []
+    },
+    "photo-central-base-door.svg": {
+      "width": 91,
+      "height": 51,
+      "mode": "SVG",
+      "bytes": 23804,
+      "sha256": "60efcb538124a1c2745c9b47111adebd286047a68c797b9de8f82324db14c660",
+      "sensitiveMarkerMatches": []
+    },
+    "photo-central-base-right.svg": {
+      "width": 98,
+      "height": 51,
+      "mode": "SVG",
+      "bytes": 23804,
+      "sha256": "ea380d8eb2ff0fe3a0fcaf233c659b77152a2bb66aee050baaece306eb5f3149",
+      "sensitiveMarkerMatches": []
+    },
+    "photo-e-roof.svg": {
+      "width": 408,
+      "height": 21,
+      "mode": "SVG",
+      "bytes": 16184,
+      "sha256": "5c2c9668d8b7b5b63f1856e3a1baaf6e1b1d6ffa887d3e42b03817016d09a89f",
+      "sensitiveMarkerMatches": []
+    },
+    "photo-e-end.svg": {
+      "width": 67,
+      "height": 122,
+      "mode": "SVG",
+      "bytes": 16185,
+      "sha256": "867ceb786a57ab0a15ca7998c9e8f4c999e039d0111f16e8e31390bd0eabda8f",
+      "sensitiveMarkerMatches": []
+    },
+    "photo-e-upper-a.svg": {
+      "width": 150,
+      "height": 63,
+      "mode": "SVG",
+      "bytes": 16188,
+      "sha256": "4c1e9d9e7eec11b9ac87ee3fe6b00cd05b25733fb681f3546ab937c63841e202",
+      "sensitiveMarkerMatches": []
+    },
+    "photo-e-upper-b.svg": {
+      "width": 191,
+      "height": 63,
+      "mode": "SVG",
+      "bytes": 16190,
+      "sha256": "875f362b8ec15c813b136f1aaf864d80089c099d013407786fdbd29bf6554743",
+      "sensitiveMarkerMatches": []
+    },
+    "photo-e-lower-a.svg": {
+      "width": 150,
+      "height": 59,
+      "mode": "SVG",
+      "bytes": 16188,
+      "sha256": "f19f1dc2718a1a50f83e5db1f5a932bad7e401c50fb51bc89f8029c0639612dd",
+      "sensitiveMarkerMatches": []
+    },
+    "photo-e-lower-b.svg": {
+      "width": 191,
+      "height": 59,
+      "mode": "SVG",
+      "bytes": 16190,
+      "sha256": "a16b2a88b3a66dcde9852a97d0a5a54bd4b7b8d551a0e1038c6b3d875f876334",
+      "sensitiveMarkerMatches": []
+    },
+    "photo-e-base-a.svg": {
+      "width": 217,
+      "height": 33,
+      "mode": "SVG",
+      "bytes": 16188,
+      "sha256": "70af2cde88874f68f1826b179949359d5548f7cf93cdb161d8989ce0e7a1307e",
+      "sensitiveMarkerMatches": []
+    },
+    "photo-e-base-b.svg": {
+      "width": 191,
+      "height": 33,
+      "mode": "SVG",
+      "bytes": 16192,
+      "sha256": "6ec83577b91c7e66629194e777eb3a82a5a29cf3bbcf1c5ea3584cfafbb7664a",
+      "sensitiveMarkerMatches": []
+    },
+    "photo-tip-crown.svg": {
+      "width": 139,
+      "height": 46,
+      "mode": "SVG",
+      "bytes": 19957,
+      "sha256": "004286e6e9b8716572b2db2ca062bb485bf837c1398c2a00ce495ddd640b2030",
+      "sensitiveMarkerMatches": []
+    },
+    "photo-tip-tower-left.svg": {
+      "width": 85,
+      "height": 124,
+      "mode": "SVG",
+      "bytes": 19958,
+      "sha256": "e248f8645cdf33b8c0cf0a427faf5210ee13c7254da23c26d88e0fa641dbb751",
+      "sensitiveMarkerMatches": []
+    },
+    "photo-tip-tower-right.svg": {
+      "width": 69,
+      "height": 124,
+      "mode": "SVG",
+      "bytes": 19960,
+      "sha256": "bbe7938f8124f14f94c30f8c11c02ae53f7adb85180971e266536ecb31199065",
+      "sensitiveMarkerMatches": []
+    },
+    "photo-tip-left-return.svg": {
+      "width": 81,
+      "height": 130,
+      "mode": "SVG",
+      "bytes": 19960,
+      "sha256": "4689e2fa5b0085506156aa62aff6a4b5b68ee0ca1feecdff776f683417927298",
+      "sensitiveMarkerMatches": []
+    },
+    "photo-tip-canopy.svg": {
+      "width": 227,
+      "height": 27,
+      "mode": "SVG",
+      "bytes": 19963,
+      "sha256": "7429d41189c7b5ea0d5bc9c0ec7f45624f2669f61b5c087dfa25049c5bed6bee",
+      "sensitiveMarkerMatches": []
+    },
+    "photo-tip-glass-left.svg": {
+      "width": 104,
+      "height": 103,
+      "mode": "SVG",
+      "bytes": 19966,
+      "sha256": "e3749069ce2bb34322c17f11a5ca2c6993f517c817e1cb1782d40c8ed60f71ab",
+      "sensitiveMarkerMatches": []
+    },
+    "photo-tip-glass-right.svg": {
+      "width": 123,
+      "height": 103,
+      "mode": "SVG",
+      "bytes": 19966,
+      "sha256": "14b17c9ac676d010d743ce953b2fd3f7ad844070bf5399b13ca85804dbad974a",
+      "sensitiveMarkerMatches": []
     }
-  }
+  },
+  "scenes": [
+    {
+      "file": "scene-courtyard.svg",
+      "rect": [
+        0,
+        0,
+        1600,
+        720
+      ],
+      "anchor": [
+        800.0,
+        360.0
+      ],
+      "tone": "#fff9e7"
+    },
+    {
+      "file": "scene-engineering.svg",
+      "rect": [
+        0,
+        0,
+        1600,
+        720
+      ],
+      "anchor": [
+        800.0,
+        360.0
+      ],
+      "tone": "#fff4df"
+    },
+    {
+      "file": "scene-tip.svg",
+      "rect": [
+        0,
+        0,
+        1600,
+        720
+      ],
+      "anchor": [
+        800.0,
+        360.0
+      ],
+      "tone": "#f1e5e5"
+    }
+  ]
 }
