@@ -2,7 +2,7 @@
 
 한국공학대학교 게임개발 소모임 IDIOTS의 공개 웹사이트 산출물 저장소입니다.
 
-[웹사이트 열기](https://jun1188.github.io/idiots/)
+[웹사이트 열기](https://jun1188.github.io/idiots/) · [IDIOTS 소모임 지원서](https://naver.me/x52TJNkL)
 
 검증된 HTML·CSS·JavaScript와 공개 이미지의 정적 스냅샷을 보관합니다. 내부 문서, 비공개 자료, 원본 저장소 이력은 포함하지 않습니다.
 
